@@ -1,0 +1,489 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Junior Scholar Dashboard</title>
+    <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@400;600;700&family=Montserrat:wght@500;700&display=swap" rel="stylesheet">
+    <style>
+        /* ========== LMS Dashboard Scoped Styles ========== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        .lms-dashboard-container {
+            font-family: 'Quicksand', sans-serif;
+            background: linear-gradient(135deg, #f5f7ff 0%, #fff5f7 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        /* ========== GREETING HEADER ========== */
+        .lms-greeting-header {
+            background: linear-gradient(135deg, #ff6b9d 0%, #c44569 100%);
+            border-radius: 25px;
+            padding: 30px;
+            margin-bottom: 40px;
+            color: white;
+            display: flex;
+            align-items: center;
+            gap: 25px;
+            box-shadow: 0 10px 30px rgba(255, 107, 157, 0.3);
+        }
+
+        .lms-avatar-placeholder {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.3);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 45px;
+            flex-shrink: 0;
+        }
+
+        .lms-greeting-content h1 {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 32px;
+            font-weight: 700;
+            margin-bottom: 8px;
+        }
+
+        .lms-greeting-content p {
+            font-size: 16px;
+            font-weight: 400;
+            opacity: 0.95;
+        }
+
+        /* ========== MAIN CONTENT LAYOUT ========== */
+        .lms-main-content {
+            display: grid;
+            grid-template-columns: 1fr 250px;
+            gap: 30px;
+            margin-bottom: 40px;
+        }
+
+        /* ========== SUBJECTS GRID ========== */
+        .lms-dashboard-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 25px;
+        }
+
+        .lms-subject-card {
+            background: white;
+            border-radius: 22px;
+            padding: 25px;
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            cursor: pointer;
+            border: 3px solid transparent;
+        }
+
+        .lms-subject-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 16px 40px rgba(0, 0, 0, 0.15);
+        }
+
+        .lms-subject-card.math {
+            border-color: #ff9800;
+            background: linear-gradient(135deg, #fff9e6 0%, #fffaf0 100%);
+        }
+
+        .lms-subject-card.english {
+            border-color: #2196f3;
+            background: linear-gradient(135deg, #e3f2fd 0%, #f0f7ff 100%);
+        }
+
+        .lms-subject-card.science {
+            border-color: #4caf50;
+            background: linear-gradient(135deg, #e8f5e9 0%, #f0fff0 100%);
+        }
+
+        .lms-subject-card.social-studies {
+            border-color: #9c27b0;
+            background: linear-gradient(135deg, #f3e5f5 0%, #faf0ff 100%);
+        }
+
+        .lms-card-icon {
+            font-size: 60px;
+            margin-bottom: 15px;
+            display: block;
+        }
+
+        .lms-card-title {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 22px;
+            font-weight: 700;
+            margin-bottom: 15px;
+            color: #333;
+        }
+
+        .lms-progress-label {
+            font-size: 13px;
+            color: #666;
+            margin-bottom: 8px;
+            font-weight: 600;
+        }
+
+        .lms-progress-bar-container {
+            width: 100%;
+            height: 18px;
+            background: #e0e0e0;
+            border-radius: 20px;
+            overflow: hidden;
+            margin-bottom: 18px;
+        }
+
+        .lms-progress-bar {
+            height: 100%;
+            border-radius: 20px;
+            transition: width 0.5s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 11px;
+            color: white;
+            font-weight: 700;
+        }
+
+        .lms-subject-card.math .lms-progress-bar {
+            background: linear-gradient(90deg, #ff9800, #ffc107);
+        }
+
+        .lms-subject-card.english .lms-progress-bar {
+            background: linear-gradient(90deg, #2196f3, #00bcd4);
+        }
+
+        .lms-subject-card.science .lms-progress-bar {
+            background: linear-gradient(90deg, #4caf50, #8bc34a);
+        }
+
+        .lms-subject-card.social-studies .lms-progress-bar {
+            background: linear-gradient(90deg, #9c27b0, #e91e63);
+        }
+
+        .lms-play-button {
+            width: 100%;
+            padding: 12px;
+            border: none;
+            border-radius: 18px;
+            font-family: 'Montserrat', sans-serif;
+            font-size: 16px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+
+        .lms-subject-card.math .lms-play-button {
+            background: linear-gradient(135deg, #ff9800, #ffc107);
+        }
+
+        .lms-subject-card.english .lms-play-button {
+            background: linear-gradient(135deg, #2196f3, #00bcd4);
+        }
+
+        .lms-subject-card.science .lms-play-button {
+            background: linear-gradient(135deg, #4caf50, #8bc34a);
+        }
+
+        .lms-subject-card.social-studies .lms-play-button {
+            background: linear-gradient(135deg, #9c27b0, #e91e63);
+        }
+
+        .lms-play-button:hover {
+            transform: scale(1.05);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+        }
+
+        .lms-play-button:active {
+            transform: scale(0.98);
+        }
+
+        /* ========== BADGES SIDEBAR ========== */
+        .lms-badges-section {
+            background: white;
+            border-radius: 22px;
+            padding: 25px;
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
+            height: fit-content;
+            position: sticky;
+            top: 20px;
+        }
+
+        .lms-badges-title {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 18px;
+            font-weight: 700;
+            margin-bottom: 20px;
+            color: #333;
+            text-align: center;
+        }
+
+        .lms-badges-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 15px;
+        }
+
+        .lms-badge {
+            background: white;
+            border: 3px solid;
+            border-radius: 50%;
+            width: 100%;
+            aspect-ratio: 1;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            padding: 10px;
+            text-align: center;
+            font-size: 12px;
+            font-weight: 600;
+        }
+
+        .lms-badge:hover {
+            transform: scale(1.1);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+        }
+
+        .lms-badge-icon {
+            font-size: 32px;
+            margin-bottom: 6px;
+        }
+
+        .lms-badge.star {
+            border-color: #ffc107;
+            background: linear-gradient(135deg, #fffde7, #fffaf0);
+            color: #f57f17;
+        }
+
+        .lms-badge.math-whiz {
+            border-color: #ff9800;
+            background: linear-gradient(135deg, #ffe0b2, #fff9e6);
+            color: #e65100;
+        }
+
+        .lms-badge.reader {
+            border-color: #2196f3;
+            background: linear-gradient(135deg, #bbdefb, #e3f2fd);
+            color: #0d47a1;
+        }
+
+        .lms-badge.explorer {
+            border-color: #4caf50;
+            background: linear-gradient(135deg, #c8e6c9, #e8f5e9);
+            color: #1b5e20;
+        }
+
+        /* ========== RESPONSIVE DESIGN ========== */
+        @media (max-width: 1100px) {
+            .lms-main-content {
+                grid-template-columns: 1fr;
+            }
+
+            .lms-badges-section {
+                position: static;
+            }
+
+            .lms-badges-grid {
+                grid-template-columns: repeat(4, 1fr);
+            }
+        }
+
+        @media (max-width: 768px) {
+            .lms-greeting-header {
+                flex-direction: column;
+                text-align: center;
+                padding: 20px;
+            }
+
+            .lms-greeting-header h1 {
+                font-size: 26px;
+            }
+
+            .lms-greeting-header p {
+                font-size: 14px;
+            }
+
+            .lms-dashboard-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .lms-badges-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .lms-dashboard-container {
+                padding: 15px;
+            }
+
+            .lms-subject-card {
+                padding: 20px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .lms-greeting-header {
+                padding: 15px;
+            }
+
+            .lms-greeting-content h1 {
+                font-size: 22px;
+            }
+
+            .lms-avatar-placeholder {
+                width: 60px;
+                height: 60px;
+                font-size: 35px;
+            }
+
+            .lms-card-title {
+                font-size: 18px;
+            }
+
+            .lms-card-icon {
+                font-size: 45px;
+            }
+
+            .lms-badges-title {
+                font-size: 16px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="lms-dashboard-container">
+        <!-- Greeting Header -->
+        <div class="lms-greeting-header">
+            <div class="lms-avatar-placeholder">👨‍🎓</div>
+            <div class="lms-greeting-content">
+                <h1>Hello, <span id="student-name">Scholar</span>!</h1>
+                <p>Great to see you! Let's learn something amazing today.</p>
+            </div>
+        </div>
+
+        <!-- Main Content: Grid + Sidebar -->
+        <div class="lms-main-content">
+            <!-- Subjects Grid -->
+            <div id="dashboard-grid" class="lms-dashboard-grid">
+                <!-- Cards will be generated here by JavaScript -->
+            </div>
+
+            <!-- Badges Sidebar -->
+            <div class="lms-badges-section">
+                <h3 class="lms-badges-title">🏆 My Badges</h3>
+                <div class="lms-badges-grid">
+                    <div class="lms-badge star" title="Star Reader - Complete 5 lessons">
+                        <div class="lms-badge-icon">⭐</div>
+                        <div>Star Reader</div>
+                    </div>
+                    <div class="lms-badge math-whiz" title="Math Whiz - Score 90%+">
+                        <div class="lms-badge-icon">🔢</div>
+                        <div>Math Whiz</div>
+                    </div>
+                    <div class="lms-badge reader" title="Book Buddy - Read 10 stories">
+                        <div class="lms-badge-icon">📚</div>
+                        <div>Book Buddy</div>
+                    </div>
+                    <div class="lms-badge explorer" title="Science Explorer - Complete science lessons">
+                        <div class="lms-badge-icon">🔬</div>
+                        <div>Explorer</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // ========== SUBJECT DATA ARRAY ========== 
+        const subjectsData = [
+            {
+                id: 'math',
+                name: 'Mathematics',
+                icon: '🔢',
+                progress: 75,
+                class: 'math'
+            },
+            {
+                id: 'english',
+                name: 'English',
+                icon: '📖',
+                progress: 82,
+                class: 'english'
+            },
+            {
+                id: 'science',
+                name: 'Science',
+                icon: '🔬',
+                progress: 68,
+                class: 'science'
+            },
+            {
+                id: 'social-studies',
+                name: 'Social Studies',
+                icon: '🌍',
+                progress: 90,
+                class: 'social-studies'
+            }
+        ];
+
+        // ========== RENDER DASHBOARD FUNCTION ========== 
+        function renderDashboard() {
+            const gridContainer = document.getElementById('dashboard-grid');
+            gridContainer.innerHTML = '';
+
+            subjectsData.forEach(subject => {
+                const card = document.createElement('div');
+                card.className = `lms-subject-card ${subject.class}`;
+                card.innerHTML = `
+                    <span class="lms-card-icon">${subject.icon}</span>
+                    <h2 class="lms-card-title">${subject.name}</h2>
+                    <div class="lms-progress-label">Progress: ${subject.progress}%</div>
+                    <div class="lms-progress-bar-container">
+                        <div class="lms-progress-bar" style="width: ${subject.progress}%">
+                            ${subject.progress}%
+                        </div>
+                    </div>
+                    <button class="lms-play-button" onclick="startLesson('${subject.id}')">
+                        ▶️ Play Lesson
+                    </button>
+                `;
+                gridContainer.appendChild(card);
+            });
+        }
+
+        // ========== HELPER FUNCTIONS ========== 
+        function startLesson(subjectId) {
+            const subject = subjectsData.find(s => s.id === subjectId);
+            if (subject) {
+                alert(`🎉 Starting ${subject.name} lesson! Get ready to learn!`);
+                // You can replace this with actual lesson navigation
+                // window.location.href = `/lessons/${subjectId}`;
+            }
+        }
+
+        function setStudentName(name) {
+            document.getElementById('student-name').textContent = name;
+        }
+
+        // ========== INITIALIZE DASHBOARD ========== 
+        document.addEventListener('DOMContentLoaded', () => {
+            renderDashboard();
+            
+            // Set a default student name (you can change this dynamically)
+            setStudentName('Learner');
+        });
+    </script>
+</body>
+</html>

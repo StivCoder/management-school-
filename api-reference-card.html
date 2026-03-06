@@ -1,0 +1,607 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>API Quick Reference - Albert School LMS</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Courier New', monospace;
+            background: #1a1a1a;
+            color: #e0e0e0;
+            padding: 20px;
+            line-height: 1.4;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            background: #2d2d2d;
+            border-radius: 8px;
+            overflow: hidden;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 30px;
+            text-align: center;
+        }
+
+        .header h1 {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+        }
+
+        .header p {
+            font-size: 0.95rem;
+            opacity: 0.95;
+        }
+
+        .content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            padding: 30px;
+        }
+
+        .section {
+            background: #1a1a1a;
+            padding: 20px;
+            border-radius: 6px;
+            border-left: 4px solid #667eea;
+        }
+
+        .section h2 {
+            color: #667eea;
+            font-size: 1.2rem;
+            margin-bottom: 15px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .endpoint {
+            background: #252525;
+            padding: 12px;
+            margin-bottom: 12px;
+            border-radius: 4px;
+            border-left: 3px solid #f59e0b;
+            font-size: 0.85rem;
+            overflow-x: auto;
+        }
+
+        .method {
+            display: inline-block;
+            padding: 3px 8px;
+            border-radius: 3px;
+            font-weight: bold;
+            font-size: 0.75rem;
+            margin-right: 8px;
+            margin-bottom: 5px;
+        }
+
+        .get {
+            background: #1e50b7;
+            color: white;
+        }
+
+        .post {
+            background: #1b8e20;
+            color: white;
+        }
+
+        .put {
+            background: #b88e0f;
+            color: white;
+        }
+
+        .delete {
+            background: #b71d18;
+            color: white;
+        }
+
+        .path {
+            color: #64f4a9;
+            word-break: break-all;
+            margin: 5px 0;
+        }
+
+        .description {
+            color: #a0a0a0;
+            font-size: 0.8rem;
+            margin-top: 5px;
+        }
+
+        .section.auth { border-left-color: #667eea; }
+        .section.student { border-left-color: #10b981; }
+        .section.assignment { border-left-color: #f59e0b; }
+        .section.grade { border-left-color: #8b5cf6; }
+        .section.resource { border-left-color: #ef4444; }
+        .section.teacher { border-left-color: #ec4899; }
+        .section.class { border-left-color: #06b6d4; }
+        .section.attendance { border-left-color: #f97316; }
+
+        @media (max-width: 1024px) {
+            .content {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .footer-note {
+            background: #252525;
+            padding: 20px;
+            margin: 20px;
+            border-radius: 6px;
+            text-align: center;
+            color: #a0a0a0;
+            font-size: 0.9rem;
+        }
+
+        .print-button {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            background: #667eea;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: bold;
+            z-index: 1000;
+        }
+
+        .print-button:hover {
+            background: #5a67d8;
+        }
+
+        @media print {
+            .print-button {
+                display: none;
+            }
+            body {
+                background: white;
+                color: black;
+            }
+            .container {
+                background: white;
+            }
+            .section {
+                background: white;
+                border-left: 2px solid #ddd;
+                page-break-inside: avoid;
+            }
+            .endpoint {
+                background: #f9f9f9;
+            }
+        }
+    </style>
+</head>
+<body>
+    <button class="print-button" onclick="window.print()">🖨️ Print</button>
+
+    <div class="container">
+        <div class="header">
+            <h1>🚀 API Quick Reference</h1>
+            <p>Albert School LMS - Backend Endpoints Documentation</p>
+            <p style="margin-top: 10px; font-size: 0.85rem;">Base URL: <code>http://localhost:3000/api</code> (development) or <code>https://api.yourdomain.com</code> (production)</p>
+        </div>
+
+        <div class="content">
+            <!-- Authentication -->
+            <div class="section auth">
+                <h2>🔐 Authentication</h2>
+
+                <div class="endpoint">
+                    <span class="method post">POST</span>
+                    <div class="path">/auth/login</div>
+                    <div class="description">User login - returns JWT token</div>
+                </div>
+
+                <div class="endpoint">
+                    <span class="method post">POST</span>
+                    <div class="path">/auth/register</div>
+                    <div class="description">New user registration</div>
+                </div>
+
+                <div class="endpoint">
+                    <span class="method post">POST</span>
+                    <div class="path">/auth/refresh</div>
+                    <div class="description">Refresh expired JWT token</div>
+                </div>
+
+                <div class="endpoint">
+                    <span class="method post">POST</span>
+                    <div class="path">/auth/forgot-password</div>
+                    <div class="description">Send password reset email</div>
+                </div>
+            </div>
+
+            <!-- Student Endpoints -->
+            <div class="section student">
+                <h2>👨‍🎓 Students</h2>
+
+                <div class="endpoint">
+                    <span class="method get">GET</span>
+                    <div class="path">/students/me</div>
+                    <div class="description">Get logged-in student info</div>
+                </div>
+
+                <div class="endpoint">
+                    <span class="method get">GET</span>
+                    <div class="path">/students/:id</div>
+                    <div class="description">Get specific student (admin/teacher)</div>
+                </div>
+
+                <div class="endpoint">
+                    <span class="method get">GET</span>
+                    <div class="path">/students</div>
+                    <div class="description">List all students with pagination (admin)</div>
+                </div>
+
+                <div class="endpoint">
+                    <span class="method post">POST</span>
+                    <div class="path">/students</div>
+                    <div class="description">Create new student (admin)</div>
+                </div>
+
+                <div class="endpoint">
+                    <span class="method put">PUT</span>
+                    <div class="path">/students/:id</div>
+                    <div class="description">Update student info (admin)</div>
+                </div>
+            </div>
+
+            <!-- Assignment Endpoints -->
+            <div class="section assignment">
+                <h2>✏️ Assignments</h2>
+
+                <div class="endpoint">
+                    <span class="method get">GET</span>
+                    <div class="path">/assignments</div>
+                    <div class="description">Get assignments for logged-in student</div>
+                </div>
+
+                <div class="endpoint">
+                    <span class="method get">GET</span>
+                    <div class="path">/assignments/:id</div>
+                    <div class="description">Get specific assignment details</div>
+                </div>
+
+                <div class="endpoint">
+                    <span class="method post">POST</span>
+                    <div class="path">/assignments</div>
+                    <div class="description">Create new assignment (teacher)</div>
+                </div>
+
+                <div class="endpoint">
+                    <span class="method post">POST</span>
+                    <div class="path">/assignments/:id/submit</div>
+                    <div class="description">Submit assignment with file</div>
+                </div>
+
+                <div class="endpoint">
+                    <span class="method get">GET</span>
+                    <div class="path">/assignments/:id/submissions</div>
+                    <div class="description">Get all submissions (teacher/admin)</div>
+                </div>
+            </div>
+
+            <!-- Grade/Results Endpoints -->
+            <div class="section grade">
+                <h2>📊 Grades</h2>
+
+                <div class="endpoint">
+                    <span class="method get">GET</span>
+                    <div class="path">/grades/my</div>
+                    <div class="description">Get logged-in student's grades</div>
+                </div>
+
+                <div class="endpoint">
+                    <span class="method get">GET</span>
+                    <div class="path">/grades/student/:id</div>
+                    <div class="description">Get specific student's grades</div>
+                </div>
+
+                <div class="endpoint">
+                    <span class="method post">POST</span>
+                    <div class="path">/grades</div>
+                    <div class="description">Create new grade (teacher/admin)</div>
+                </div>
+
+                <div class="endpoint">
+                    <span class="method put">PUT</span>
+                    <div class="path">/grades/:id</div>
+                    <div class="description">Update grade entry (teacher/admin)</div>
+                </div>
+
+                <div class="endpoint">
+                    <span class="method delete">DELETE</span>
+                    <div class="path">/grades/:id</div>
+                    <div class="description">Delete grade (admin only)</div>
+                </div>
+            </div>
+
+            <!-- Resource Endpoints -->
+            <div class="section resource">
+                <h2>📖 Resources</h2>
+
+                <div class="endpoint">
+                    <span class="method get">GET</span>
+                    <div class="path">/resources</div>
+                    <div class="description">Get all study materials with filters</div>
+                </div>
+
+                <div class="endpoint">
+                    <span class="method get">GET</span>
+                    <div class="path">/resources?type=notes</div>
+                    <div class="description">Filter by type (notes, video, practice, guide)</div>
+                </div>
+
+                <div class="endpoint">
+                    <span class="method get">GET</span>
+                    <div class="path">/resources/:id</div>
+                    <div class="description">Get specific resource</div>
+                </div>
+
+                <div class="endpoint">
+                    <span class="method post">POST</span>
+                    <div class="path">/resources</div>
+                    <div class="description">Upload new resource (teacher)</div>
+                </div>
+
+                <div class="endpoint">
+                    <span class="method delete">DELETE</span>
+                    <div class="path">/resources/:id</div>
+                    <div class="description">Delete resource (teacher/admin)</div>
+                </div>
+            </div>
+
+            <!-- Teacher Endpoints -->
+            <div class="section teacher">
+                <h2>👨‍🏫 Teachers</h2>
+
+                <div class="endpoint">
+                    <span class="method get">GET</span>
+                    <div class="path">/teachers</div>
+                    <div class="description">Get teacher directory</div>
+                </div>
+
+                <div class="endpoint">
+                    <span class="method get">GET</span>
+                    <div class="path">/teachers/:id</div>
+                    <div class="description">Get specific teacher info</div>
+                </div>
+
+                <div class="endpoint">
+                    <span class="method get">GET</span>
+                    <div class="path">/teachers/search?q=query</div>
+                    <div class="description">Search teachers by name</div>
+                </div>
+
+                <div class="endpoint">
+                    <span class="method post">POST</span>
+                    <div class="path">/teachers</div>
+                    <div class="description">Create new teacher (admin)</div>
+                </div>
+
+                <div class="endpoint">
+                    <span class="method put">PUT</span>
+                    <div class="path">/teachers/:id</div>
+                    <div class="description">Update teacher info (admin)</div>
+                </div>
+            </div>
+
+            <!-- Class Endpoints -->
+            <div class="section class">
+                <h2>📚 Classes</h2>
+
+                <div class="endpoint">
+                    <span class="method get">GET</span>
+                    <div class="path">/classes</div>
+                    <div class="description">Get all classes/grades</div>
+                </div>
+
+                <div class="endpoint">
+                    <span class="method get">GET</span>
+                    <div class="path">/classes/:id</div>
+                    <div class="description">Get class details</div>
+                </div>
+
+                <div class="endpoint">
+                    <span class="method get">GET</span>
+                    <div class="path">/classes/my</div>
+                    <div class="description">Get logged-in student's classes</div>
+                </div>
+
+                <div class="endpoint">
+                    <span class="method post">POST</span>
+                    <div class="path">/classes</div>
+                    <div class="description">Create new class (admin)</div>
+                </div>
+
+                <div class="endpoint">
+                    <span class="method post">POST</span>
+                    <div class="path">/classes/:id/enroll</div>
+                    <div class="description">Enroll student in class (admin)</div>
+                </div>
+            </div>
+
+            <!-- Attendance Endpoints -->
+            <div class="section attendance">
+                <h2>📋 Attendance</h2>
+
+                <div class="endpoint">
+                    <span class="method get">GET</span>
+                    <div class="path">/attendance/my</div>
+                    <div class="description">Get student's attendance record</div>
+                </div>
+
+                <div class="endpoint">
+                    <span class="method get">GET</span>
+                    <div class="path">/attendance/class/:id</div>
+                    <div class="description">Get class attendance (teacher)</div>
+                </div>
+
+                <div class="endpoint">
+                    <span class="method post">POST</span>
+                    <div class="path">/attendance</div>
+                    <div class="description">Record attendance (teacher)</div>
+                </div>
+
+                <div class="endpoint">
+                    <span class="method put">PUT</span>
+                    <div class="path">/attendance/:id</div>
+                    <div class="description">Update attendance record</div>
+                </div>
+            </div>
+
+            <!-- Request Headers -->
+            <div class="section" style="border-left-color: #10b981;">
+                <h2>📤 Request Headers</h2>
+
+                <div class="endpoint">
+                    <div><strong>Authorization:</strong></div>
+                    <div class="path">Bearer {JWT_TOKEN}</div>
+                    <div class="description">Required for all authenticated endpoints</div>
+                </div>
+
+                <div class="endpoint">
+                    <div><strong>Content-Type:</strong></div>
+                    <div class="path">application/json</div>
+                    <div class="description">For JSON requests</div>
+                </div>
+
+                <div class="endpoint">
+                    <div><strong>Content-Type:</strong></div>
+                    <div class="path">multipart/form-data</div>
+                    <div class="description">For file uploads</div>
+                </div>
+            </div>
+
+            <!-- Response Codes -->
+            <div class="section" style="border-left-color: #f59e0b;">
+                <h2>📥 HTTP Status Codes</h2>
+
+                <div class="endpoint">
+                    <div><strong>200 OK</strong> - Success</div>
+                    <div class="description">Request completed successfully</div>
+                </div>
+
+                <div class="endpoint">
+                    <div><strong>201 Created</strong> - Resource created</div>
+                    <div class="description">New resource successfully created</div>
+                </div>
+
+                <div class="endpoint">
+                    <div><strong>400 Bad Request</strong> - Invalid data</div>
+                    <div class="description">Missing or invalid required fields</div>
+                </div>
+
+                <div class="endpoint">
+                    <div><strong>401 Unauthorized</strong> - No auth token</div>
+                    <div class="description">Token missing, invalid, or expired</div>
+                </div>
+
+                <div class="endpoint">
+                    <div><strong>403 Forbidden</strong> - No permission</div>
+                    <div class="description">User doesn't have access to resource</div>
+                </div>
+
+                <div class="endpoint">
+                    <div><strong>404 Not Found</strong> - Resource not found</div>
+                    <div class="description">Resource doesn't exist</div>
+                </div>
+
+                <div class="endpoint">
+                    <div><strong>500 Server Error</strong> - Server problem</div>
+                    <div class="description">Database error or unexpected issue</div>
+                </div>
+            </div>
+
+            <!-- Query Parameters -->
+            <div class="section" style="border-left-color: #8b5cf6;">
+                <h2>🔍 Query Parameters</h2>
+
+                <div class="endpoint">
+                    <div><strong>page</strong> - Pagination</div>
+                    <div class="path">?page=1&limit=20</div>
+                    <div class="description">For listing endpoints</div>
+                </div>
+
+                <div class="endpoint">
+                    <div><strong>filter</strong> - Status filter</div>
+                    <div class="path">?filter=pending</div>
+                    <div class="description">Filter by status (pending, submitted, graded)</div>
+                </div>
+
+                <div class="endpoint">
+                    <div><strong>type</strong> - Resource type</div>
+                    <div class="path">?type=notes</div>
+                    <div class="description">notes, video, practice, guide</div>
+                </div>
+
+                <div class="endpoint">
+                    <div><strong>subject</strong> - Subject filter</div>
+                    <div class="path">?subject=Mathematics</div>
+                    <div class="description">Filter by subject name</div>
+                </div>
+
+                <div class="endpoint">
+                    <div><strong>sort</strong> - Sort order</div>
+                    <div class="path">?sort=date&order=desc</div>
+                    <div class="description">Sort by field in direction</div>
+                </div>
+            </div>
+
+            <!-- Authentication Info -->
+            <div class="section" style="border-left-color: #ec4899;">
+                <h2>🔑 JWT Token Info</h2>
+
+                <div class="endpoint">
+                    <div><strong>Token Duration:</strong></div>
+                    <div class="path">7 days (604800 seconds)</div>
+                </div>
+
+                <div class="endpoint">
+                    <div><strong>Refresh Token Duration:</strong></div>
+                    <div class="path">30 days</div>
+                </div>
+
+                <div class="endpoint">
+                    <div><strong>Token Location:</strong></div>
+                    <div class="path">request header: Authorization: Bearer {token}</div>
+                </div>
+
+                <div class="endpoint">
+                    <div><strong>Token Payload Contains:</strong></div>
+                    <div class="path">id, email, role, iat, exp</div>
+                </div>
+
+                <div class="endpoint">
+                    <div><strong>Example Decoded Token:</strong></div>
+                    <div class="path">{
+  "id": 123,
+  "email": "student@school.com",
+  "role": "student",
+  "iat": 1707568800,
+  "exp": 1708173600
+}</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="footer-note">
+            <strong>📝 Note:</strong> This is a quick reference card. For detailed information including request/response examples, see <strong>backend-database-guide.html</strong> Section 5: REST API Endpoints
+            <br><br>
+            <strong>🖨️ Tip:</strong> Click "Print" button to print this reference as a PDF for your desk!
+        </div>
+    </div>
+</body>
+</html>

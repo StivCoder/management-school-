@@ -1,0 +1,1473 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="LMS Setup & Admin Guide - Instructions for managing Albert School's Learning Management System">
+    <title>LMS Admin Guide - Albert School Kutus</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #f9fafb;
+            color: #374151;
+            line-height: 1.6;
+        }
+
+        .navbar {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 20px 0;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+        }
+
+        .navbar h1 {
+            font-size: 1.8rem;
+            font-weight: 700;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .sidebar {
+            position: fixed;
+            left: 0;
+            top: 80px;
+            width: 250px;
+            height: calc(100vh - 80px);
+            background: white;
+            padding: 20px;
+            overflow-y: auto;
+            box-shadow: 2px 0 10px rgba(0, 0, 0, 0.1);
+        }
+
+        .sidebar h3 {
+            font-size: 0.9rem;
+            color: #6b7280;
+            text-transform: uppercase;
+            margin-bottom: 15px;
+            margin-top: 20px;
+            font-weight: 700;
+        }
+
+        .sidebar a {
+            display: block;
+            padding: 10px 15px;
+            color: #374151;
+            text-decoration: none;
+            border-radius: 8px;
+            margin-bottom: 8px;
+            transition: all 0.3s ease;
+            font-size: 0.9rem;
+        }
+
+        .sidebar a:hover {
+            background: #f3e8ff;
+            color: #667eea;
+            padding-left: 20px;
+        }
+
+        .sidebar a.active {
+            background: #667eea;
+            color: white;
+            font-weight: 600;
+        }
+
+        .main-content {
+            margin-left: 250px;
+            padding: 40px 20px;
+            min-height: calc(100vh - 80px);
+        }
+
+        .guide-section {
+            background: white;
+            border-radius: 12px;
+            padding: 30px;
+            margin-bottom: 30px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.08);
+            display: none;
+        }
+
+        .guide-section.active {
+            display: block;
+        }
+
+        .guide-section h2 {
+            color: #667eea;
+            font-size: 2rem;
+            margin-bottom: 20px;
+            border-bottom: 3px solid #667eea;
+            padding-bottom: 15px;
+        }
+
+        .guide-section h3 {
+            color: #1f2937;
+            font-size: 1.4rem;
+            margin-top: 25px;
+            margin-bottom: 15px;
+        }
+
+        .guide-section h4 {
+            color: #374151;
+            font-size: 1.1rem;
+            margin-top: 15px;
+            margin-bottom: 10px;
+        }
+
+        .step {
+            background: #f9fafb;
+            border-left: 4px solid #667eea;
+            padding: 20px;
+            margin: 15px 0;
+            border-radius: 8px;
+        }
+
+        .step-number {
+            background: #667eea;
+            color: white;
+            width: 35px;
+            height: 35px;
+            border-radius: 50%;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            margin-right: 10px;
+            margin-bottom: 10px;
+        }
+
+        code {
+            background: #f3e8ff;
+            color: #6d28d9;
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-family: 'Courier New', monospace;
+            font-size: 0.9em;
+        }
+
+        .code-block {
+            background: #1f2937;
+            color: #e5e7eb;
+            padding: 15px;
+            border-radius: 8px;
+            overflow-x: auto;
+            margin: 15px 0;
+            font-family: 'Courier New', monospace;
+            font-size: 0.85rem;
+            line-height: 1.5;
+        }
+
+        .tip, .warning, .info {
+            padding: 15px;
+            border-radius: 8px;
+            margin: 15px 0;
+            border-left: 4px solid;
+        }
+
+        .tip {
+            background: #dcfce7;
+            border-left-color: #16a34a;
+            color: #15803d;
+        }
+
+        .warning {
+            background: #fee2e2;
+            border-left-color: #dc2626;
+            color: #991b1b;
+        }
+
+        .info {
+            background: #dbeafe;
+            border-left-color: #2563eb;
+            color: #1e40af;
+        }
+
+        .file-tree {
+            background: #1f2937;
+            color: #e5e7eb;
+            padding: 15px;
+            border-radius: 8px;
+            margin: 15px 0;
+            font-family: 'Courier New', monospace;
+            font-size: 0.9rem;
+            overflow-x: auto;
+        }
+
+        .btn-group {
+            display: flex;
+            gap: 10px;
+            margin-top: 20px;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            padding: 10px 20px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 600;
+            text-decoration: none;
+            display: inline-block;
+            transition: all 0.3s ease;
+        }
+
+        .btn-primary {
+            background: #667eea;
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: #5a67d8;
+            transform: translateY(-2px);
+        }
+
+        .btn-secondary {
+            background: #e5e7eb;
+            color: #1f2937;
+        }
+
+        .btn-secondary:hover {
+            background: #d1d5db;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 15px 0;
+        }
+
+        th, td {
+            padding: 12px;
+            text-align: left;
+            border-bottom: 1px solid #e5e7eb;
+        }
+
+        th {
+            background: #f9fafb;
+            font-weight: 600;
+            color: #374151;
+        }
+
+        tr:hover {
+            background: #f9fafb;
+        }
+
+        .comparison-table {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 20px;
+            margin: 20px 0;
+        }
+
+        .comparison-card {
+            background: #f9fafb;
+            padding: 20px;
+            border-radius: 8px;
+            border: 2px solid #e5e7eb;
+        }
+
+        .comparison-card h4 {
+            color: #667eea;
+            margin-bottom: 10px;
+        }
+
+        .checklist {
+            list-style: none;
+            margin: 15px 0;
+        }
+
+        .checklist li {
+            padding: 8px 0;
+            border-bottom: 1px solid #f3f4f6;
+            display: flex;
+            align-items: center;
+        }
+
+        .checklist li::before {
+            content: "✓";
+            color: #10b981;
+            font-weight: 700;
+            margin-right: 10px;
+            font-size: 1.2rem;
+        }
+
+        @media (max-width: 768px) {
+            .sidebar {
+                position: relative;
+                width: 100%;
+                height: auto;
+                top: 0;
+                margin-bottom: 20px;
+            }
+
+            .main-content {
+                margin-left: 0;
+                padding: 20px;
+            }
+
+            .sidebar a {
+                display: inline-block;
+                margin-right: 10px;
+            }
+
+            .comparison-table {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <div class="navbar">
+        <div class="container">
+            <h1>📚 Albert School LMS Admin Guide</h1>
+        </div>
+    </div>
+
+    <!-- Sidebar Navigation -->
+    <div class="sidebar">
+        <h3>📖 Guide Sections</h3>
+        <a href="#" onclick="showSection('overview')" class="nav-link active">Overview</a>
+        <a href="#" onclick="showSection('getting-started')" class="nav-link">Getting Started</a>
+        <a href="#" onclick="showSection('customizing')" class="nav-link">Customizing Content</a>
+        <a href="#" onclick="showSection('managing-classes')" class="nav-link">Managing Classes</a>
+        <a href="#" onclick="showSection('managing-assignments')" class="nav-link">Managing Assignments</a>
+        <a href="#" onclick="showSection('managing-results')" class="nav-link">Managing Results</a>
+        <a href="#" onclick="showSection('managing-resources')" class="nav-link">Managing Resources</a>
+        <a href="#" onclick="showSection('testing')" class="nav-link">Testing & QA</a>
+        <a href="#" onclick="showSection('troubleshooting')" class="nav-link">Troubleshooting</a>
+        <a href="#" onclick="showSection('deployment')" class="nav-link">Deployment</a>
+    </div>
+
+    <!-- Main Content -->
+    <div class="main-content">
+        <!-- Overview Section -->
+        <div id="overview" class="guide-section active">
+            <h2>🎯 LMS Overview</h2>
+            <p>Welcome to the Albert School Learning Management System (LMS) Admin Guide. This comprehensive guide will help you understand, customize, and maintain all LMS functionality.</p>
+            
+            <h3>What is Included?</h3>
+            <ul class="checklist">
+                <li>Student Portal Landing Page (lms.html)</li>
+                <li>My Classes Section (classes.html)</li>
+                <li>Assignments Management (assignments.html)</li>
+                <li>Results & Grades (results.html)</li>
+                <li>Study Materials (resources.html)</li>
+                <li>Teacher Directory (teachers.html)</li>
+                <li>Interactive Student Dashboard (student-dashboard.html)</li>
+            </ul>
+
+            <h3>System Architecture</h3>
+            <p>The LMS is built using <strong>HTML, CSS, and Vanilla JavaScript</strong> - no framework dependencies. This makes it:</p>
+            <ul class="checklist">
+                <li>Fast and lightweight</li>
+                <li>Easy to customize</li>
+                <li>Simple to understand</li>
+                <li>Ready to integrate with backend</li>
+            </ul>
+
+            <h3>Key Components</h3>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Component</th>
+                        <th>File</th>
+                        <th>Purpose</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Portal Hub</td>
+                        <td>lms.html</td>
+                        <td>Main entry point with dashboard cards</td>
+                    </tr>
+                    <tr>
+                        <td>Classes</td>
+                        <td>classes.html</td>
+                        <td>Manage grade levels and class info</td>
+                    </tr>
+                    <tr>
+                        <td>Assignments</td>
+                        <td>assignments.html</td>
+                        <td>Track homework and submissions</td>
+                    </tr>
+                    <tr>
+                        <td>Results</td>
+                        <td>results.html</td>
+                        <td>Display grades and performance</td>
+                    </tr>
+                    <tr>
+                        <td>Resources</td>
+                        <td>resources.html</td>
+                        <td>Share study materials</td>
+                    </tr>
+                    <tr>
+                        <td>Teachers</td>
+                        <td>teachers.html</td>
+                        <td>Teacher profiles and contacts</td>
+                    </tr>
+                    <tr>
+                        <td>Dashboard</td>
+                        <td>student-dashboard.html</td>
+                        <td>Interactive progress tracking</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <div class="btn-group">
+                <button class="btn btn-primary" onclick="showSection('getting-started')">Get Started →</button>
+            </div>
+        </div>
+
+        <!-- Getting Started Section -->
+        <div id="getting-started" class="guide-section">
+            <h2>🚀 Getting Started</h2>
+            
+            <h3>Step 1: Verify All Files Are Created</h3>
+            <p>Make sure all LMS files exist in your project directory:</p>
+            <div class="file-tree">
+alloo/
+├── index.html (updated with LMS link)
+├── lms.html ✓
+├── classes.html ✓
+├── assignments.html ✓
+├── results.html ✓
+├── resources.html ✓
+├── teachers.html ✓
+├── student-dashboard.html ✓
+├── styles.css (updated with LMS styles)
+└── script.js (existing)
+            </div>
+
+            <h3>Step 2: Test Navigation</h3>
+            <div class="step">
+                <div class="step-number">1</div>
+                <strong>Open your main website</strong> in a browser
+            </div>
+            <div class="step">
+                <div class="step-number">2</div>
+                <strong>Look for the navigation menu</strong> - You should see a "📚 Student Portal" link
+            </div>
+            <div class="step">
+                <div class="step-number">3</div>
+                <strong>Click the Student Portal link</strong> - You should see the LMS hub page
+            </div>
+            <div class="step">
+                <div class="step-number">4</div>
+                <strong>Click each LMS card</strong> to verify all pages load correctly
+            </div>
+
+            <h3>Step 3: Check Browser Console</h3>
+            <p>Open Developer Tools (F12 or Right-click → Inspect) to check for any errors:</p>
+            <div class="code-block">
+Open your browser's Developer Tools
+Go to the Console tab
+Look for any red error messages
+If there are errors, note them for troubleshooting
+            </div>
+
+            <div class="tip">
+                <strong>💡 Tip:</strong> All pages should load without errors. If you see JavaScript errors, check that script.js is linked correctly in each HTML file.
+            </div>
+
+            <div class="btn-group">
+                <button class="btn btn-secondary" onclick="showSection('overview')">← Back</button>
+                <button class="btn btn-primary" onclick="showSection('customizing')">Next: Customizing →</button>
+            </div>
+        </div>
+
+        <!-- Customizing Content Section -->
+        <div id="customizing" class="guide-section">
+            <h2>⚙️ Customizing Content</h2>
+            
+            <h3>Understanding the Data Structure</h3>
+            <p>Most LMS pages use JavaScript objects to store data. This allows you to update content without editing HTML:</p>
+
+            <h3>Example: Subject Data (student-dashboard.html)</h3>
+            <div class="code-block">
+const subjectsData = [
+    {
+        id: 'math',
+        name: 'Mathematics',
+        icon: '🔢',
+        progress: 75,  // Change this number 0-100
+        class: 'math'
+    },
+    {
+        id: 'english',
+        name: 'English',
+        icon: '📖',
+        progress: 82,
+        class: 'english'
+    }
+    // Add more subjects here
+];
+            </div>
+
+            <h3>How to Edit Student Names</h3>
+            <p>In <code>student-dashboard.html</code>, find this line:</p>
+            <div class="code-block">
+setStudentName('Learner');
+            </div>
+            <p>Change it to:</p>
+            <div class="code-block">
+setStudentName('John Doe');  // Change 'John Doe' to the student's actual name
+            </div>
+
+            <h3>How to Change Greeting Messages</h3>
+            <p>Edit the text inside the greeting section in any file:</p>
+            <div class="code-block">
+&lt;h1&gt;Hello, &lt;span id="student-name"&gt;Scholar&lt;/span&gt;!&lt;/h1&gt;
+&lt;p&gt;Great to see you! Let's learn something amazing today.&lt;/p&gt;
+            </div>
+
+            <div class="info">
+                <strong>ℹ️ Info:</strong> You can edit the greeting message directly in the HTML. Changes will appear immediately when you reload the page.
+            </div>
+
+            <h3>Global Website Settings</h3>
+            <p>To update school colors, fonts, or styling throughout the LMS, edit <code>styles.css</code>:</p>
+            <div class="code-block">
+:root {
+    --primary-color: #1e40af;      /* Change this to your primary color */
+    --secondary-color: #0ea5e9;    /* Change this to your secondary color */
+    --accent-color: #f59e0b;       /* Change this to your accent color */
+}
+            </div>
+
+            <div class="btn-group">
+                <button class="btn btn-secondary" onclick="showSection('getting-started')">← Back</button>
+                <button class="btn btn-primary" onclick="showSection('managing-classes')">Next: Classes →</button>
+            </div>
+        </div>
+
+        <!-- Managing Classes Section -->
+        <div id="managing-classes" class="guide-section">
+            <h2>📚 Managing Classes</h2>
+            
+            <h3>File Location: classes.html</h3>
+            <p>This page displays the different grades/classes in your school.</p>
+
+            <h3>Current Classes</h3>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Grade</th>
+                        <th>Class Teacher</th>
+                        <th>Student Count</th>
+                        <th>Location</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Grade 1</td>
+                        <td>Ms. Jane Wanjiru</td>
+                        <td>45</td>
+                        <td>Block A - Room 101</td>
+                    </tr>
+                    <tr>
+                        <td>Grade 4</td>
+                        <td>Mr. Peter Karanja</td>
+                        <td>52</td>
+                        <td>Block B - Room 205</td>
+                    </tr>
+                    <tr>
+                        <td>Grade 7</td>
+                        <td>Mr. David Mwangi</td>
+                        <td>48</td>
+                        <td>Block C - Room 301</td>
+                    </tr>
+                    <tr>
+                        <td>Grade 9</td>
+                        <td>Ms. Grace Kipchoge</td>
+                        <td>50</td>
+                        <td>Block D - Room 401</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <h3>How to Edit Class Information</h3>
+            <div class="step">
+                <div class="step-number">1</div>
+                <strong>Open classes.html in your text editor</strong>
+            </div>
+            <div class="step">
+                <div class="step-number">2</div>
+                <strong>Find the class card you want to edit</strong> (search for the class name)
+            </div>
+            <div class="step">
+                <div class="step-number">3</div>
+                <strong>Update the information:</strong>
+                <ul style="margin-top: 10px;">
+                    <li>Teacher name</li>
+                    <li>Student count</li>
+                    <li>Room location</li>
+                </ul>
+            </div>
+            <div class="step">
+                <div class="step-number">4</div>
+                <strong>Save the file and reload in browser</strong> to verify changes
+            </div>
+
+            <h3>Example: Changing Grade 1 Teacher</h3>
+            <p>Find this in the HTML:</p>
+            <div class="code-block">
+&lt;div class="class-info"&gt;
+    &lt;div class="class-info-label"&gt;Class Teacher&lt;/div&gt;
+    &lt;div class="class-info-value"&gt;Ms. Jane Wanjiru&lt;/div&gt;
+&lt;/div&gt;
+            </div>
+            <p>Change to:</p>
+            <div class="code-block">
+&lt;div class="class-info"&gt;
+    &lt;div class="class-info-label"&gt;Class Teacher&lt;/div&gt;
+    &lt;div class="class-info-value"&gt;Ms. Sarah Kipchoge&lt;/div&gt;
+&lt;/div&gt;
+            </div>
+
+            <h3>How to Add a New Grade/Class</h3>
+            <p>Copy an existing class card and modify it:</p>
+            <div class="code-block">
+&lt;div class="class-card grade1"&gt;
+    &lt;div class="class-card-header"&gt;
+        &lt;h3&gt;Grade 1&lt;/h3&gt;
+        &lt;p&gt;Primary Section&lt;/p&gt;
+    &lt;/div&gt;
+    &lt;div class="class-card-body"&gt;
+        ... class information ...
+    &lt;/div&gt;
+&lt;/div&gt;
+            </div>
+
+            <div class="tip">
+                <strong>💡 Tip:</strong> Use different colors by changing the class name: <code>grade1</code>, <code>grade2</code>, <code>grade3</code>, or <code>grade4</code>
+            </div>
+
+            <div class="btn-group">
+                <button class="btn btn-secondary" onclick="showSection('customizing')">← Back</button>
+                <button class="btn btn-primary" onclick="showSection('managing-assignments')">Next: Assignments →</button>
+            </div>
+        </div>
+
+        <!-- Managing Assignments Section -->
+        <div id="managing-assignments" class="guide-section">
+            <h2>✏️ Managing Assignments</h2>
+            
+            <h3>File Location: assignments.html</h3>
+            <p>This page displays current and past assignments with submission status.</p>
+
+            <h3>Assignment Statuses</h3>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Status</th>
+                        <th>Color</th>
+                        <th>Meaning</th>
+                        <th>CSS Class</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Pending</td>
+                        <td>🟨 Yellow</td>
+                        <td>Not yet submitted</td>
+                        <td>pending</td>
+                    </tr>
+                    <tr>
+                        <td>Submitted</td>
+                        <td>🟩 Green</td>
+                        <td>Work turned in</td>
+                        <td>submitted</td>
+                    </tr>
+                    <tr>
+                        <td>Overdue</td>
+                        <td>🟥 Red</td>
+                        <td>Past deadline</td>
+                        <td>overdue</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <h3>How to Add a New Assignment</h3>
+            <div class="step">
+                <div class="step-number">1</div>
+                <strong>Open assignments.html in text editor</strong>
+            </div>
+            <div class="step">
+                <div class="step-number">2</div>
+                <strong>Find the assignments-list div</strong> - This contains all assignment cards
+            </div>
+            <div class="step">
+                <div class="step-number">3</div>
+                <strong>Copy this template and add at the end:</strong>
+                <div class="code-block">
+&lt;div class="assignment-item pending"&gt;
+    &lt;div class="assignment-status"&gt;✏️&lt;/div&gt;
+    &lt;div class="assignment-details"&gt;
+        &lt;div class="assignment-title-row"&gt;
+            &lt;h2 class="assignment-title"&gt;Subject - Assignment Title&lt;/h2&gt;
+            &lt;span class="assignment-badge pending"&gt;Pending&lt;/span&gt;
+        &lt;/div&gt;
+        &lt;div class="assignment-meta"&gt;
+            &lt;div class="assignment-meta-item"&gt;
+                &lt;i class="fas fa-book"&gt;&lt;/i&gt; Subject Name
+            &lt;/div&gt;
+            &lt;div class="assignment-meta-item"&gt;
+                &lt;i class="fas fa-user"&gt;&lt;/i&gt; Teacher Name
+            &lt;/div&gt;
+            &lt;div class="assignment-meta-item"&gt;
+                &lt;i class="fas fa-calendar"&gt;&lt;/i&gt; Due: Date
+            &lt;/div&gt;
+        &lt;/div&gt;
+        &lt;p class="assignment-description"&gt;Assignment description here&lt;/p&gt;
+        &lt;div class="assignment-actions"&gt;
+            &lt;button class="btn btn-primary"&gt;View Details&lt;/button&gt;
+            &lt;button class="btn btn-primary"&gt;Submit Work&lt;/button&gt;
+        &lt;/div&gt;
+    &lt;/div&gt;
+&lt;/div&gt;
+                </div>
+            </div>
+            <div class="step">
+                <div class="step-number">4</div>
+                <strong>Customize with your assignment details</strong>
+            </div>
+
+            <h3>How to Change Assignment Status</h3>
+            <p>Change the class name and badge:</p>
+            <ul class="checklist">
+                <li>From <code>&lt;div class="assignment-item pending"&gt;</code> to <code>submitted</code> or <code>overdue</code></li>
+                <li>Change badge class: <code>&lt;span class="assignment-badge pending"&gt;</code></li>
+                <li>Update status text: <code>Pending</code> → <code>Submitted</code> or <code>Overdue</code></li>
+            </ul>
+
+            <h3>Filter Functionality</h3>
+            <p>Students can filter assignments using the buttons at the top. The JavaScript function handles this:</p>
+            <div class="code-block">
+function filterAssignments(status) {
+    // To enable filtering, add data attributes to assignments
+    // Then show/hide based on selection
+}
+            </div>
+
+            <div class="warning">
+                <strong>⚠️ Important:</strong> Currently, filters are visual-only. To make them functional, you'll need to add JavaScript to show/hide items based on status. See troubleshooting if filtering doesn't work as expected.
+            </div>
+
+            <div class="btn-group">
+                <button class="btn btn-secondary" onclick="showSection('managing-classes')">← Back</button>
+                <button class="btn btn-primary" onclick="showSection('managing-results')">Next: Results →</button>
+            </div>
+        </div>
+
+        <!-- Managing Results Section -->
+        <div id="managing-results" class="guide-section">
+            <h2>📊 Managing Results</h2>
+            
+            <h3>File Location: results.html</h3>
+            <p>This page displays student grades, progress, and academic performance.</p>
+
+            <h3>Key Components</h3>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Component</th>
+                        <th>Purpose</th>
+                        <th>Where to Edit</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Overall Summary</td>
+                        <td>GPA, Average, Ranking, Improvement</td>
+                        <td>.overall-summary section</td>
+                    </tr>
+                    <tr>
+                        <td>Subject Cards</td>
+                        <td>Individual subject grades</td>
+                        <td>.results-grid section</td>
+                    </tr>
+                    <tr>
+                        <td>Progress Bars</td>
+                        <td>Visual percentage display</td>
+                        <td>Set width: style="width: XX%"</td>
+                    </tr>
+                    <tr>
+                        <td>Grade Badges</td>
+                        <td>Letter grades (A, B+, etc.)</td>
+                        <td>.grade-badge element</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <h3>How to Update a Student's Grade</h3>
+            <div class="step">
+                <div class="step-number">1</div>
+                <strong>Open results.html in text editor</strong>
+            </div>
+            <div class="step">
+                <div class="step-number">2</div>
+                <strong>Find the subject card</strong> (search for subject name like "Mathematics")
+            </div>
+            <div class="step">
+                <div class="step-number">3</div>
+                <strong>Update the percentage:</strong>
+                <div class="code-block">
+&lt;span class="detail-value"&gt;88%&lt;/span&gt;  &lt;!-- Change 88 to new percentage --&gt;
+                </div>
+            </div>
+            <div class="step">
+                <div class="step-number">4</div>
+                <strong>Update the progress bar width:</strong>
+                <div class="code-block">
+&lt;div class="progress-bar" style="width: 88%"&gt;&lt;/div&gt;  &lt;!-- Must match percentage --&gt;
+                </div>
+            </div>
+            <div class="step">
+                <div class="step-number">5</div>
+                <strong>Update the letter grade in the badge:</strong>
+                <div class="code-block">
+&lt;div class="grade-badge"&gt;A&lt;/div&gt;  &lt;!-- Change to appropriate grade --&gt;
+                </div>
+            </div>
+
+            <h3>Grade Conversion Guide</h3>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Grade</th>
+                        <th>Percentage Range</th>
+                        <th>CSS Class</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>A</td>
+                        <td>90-100%</td>
+                        <td>excellent</td>
+                    </tr>
+                    <tr>
+                        <td>A-</td>
+                        <td>85-89%</td>
+                        <td>excellent</td>
+                    </tr>
+                    <tr>
+                        <td>B+</td>
+                        <td>80-84%</td>
+                        <td>good</td>
+                    </tr>
+                    <tr>
+                        <td>B</td>
+                        <td>75-79%</td>
+                        <td>average</td>
+                    </tr>
+                    <tr>
+                        <td>C+</td>
+                        <td>70-74%</td>
+                        <td>average</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <h3>How to Update Overall Summary</h3>
+            <p>Find the summary-grid section and update these values:</p>
+            <div class="code-block">
+&lt;div class="summary-item"&gt;
+    &lt;h4&gt;GPA&lt;/h4&gt;
+    &lt;div class="value"&gt;3.8&lt;/div&gt;  &lt;!-- Change GPA here --&gt;
+    &lt;p style="color: #10b981; font-weight: 600;"&gt;Excellent&lt;/p&gt;
+&lt;/div&gt;
+            </div>
+
+            <div class="btn-group">
+                <button class="btn btn-secondary" onclick="showSection('managing-assignments')">← Back</button>
+                <button class="btn btn-primary" onclick="showSection('managing-resources')">Next: Resources →</button>
+            </div>
+        </div>
+
+        <!-- Managing Resources Section -->
+        <div id="managing-resources" class="guide-section">
+            <h2>📖 Managing Study Materials</h2>
+            
+            <h3>File Location: resources.html</h3>
+            <p>This page provides downloadable study materials, videos, and practice resources.</p>
+
+            <h3>Resource Types</h3>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Type</th>
+                        <th>Icon</th>
+                        <th>Class</th>
+                        <th>Purpose</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Notes</td>
+                        <td>📝</td>
+                        <td>notes</td>
+                        <td>PDF study notes</td>
+                    </tr>
+                    <tr>
+                        <td>Videos</td>
+                        <td>🎥</td>
+                        <td>videos</td>
+                        <td>Educational videos</td>
+                    </tr>
+                    <tr>
+                        <td>Practice</td>
+                        <td>✏️</td>
+                        <td>practice</td>
+                        <td>Exercises & problems</td>
+                    </tr>
+                    <tr>
+                        <td>Guides</td>
+                        <td>📖</td>
+                        <td>guides</td>
+                        <td>Study guides</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <h3>How to Add a New Resource</h3>
+            <div class="step">
+                <div class="step-number">1</div>
+                <strong>Copy this template:</strong>
+                <div class="code-block">
+&lt;div class="resource-card notes"&gt;
+    &lt;div class="resource-icon-bar"&gt;📝&lt;/div&gt;
+    &lt;div class="resource-content"&gt;
+        &lt;div class="resource-subject"&gt;Subject Name&lt;/div&gt;
+        &lt;h3 class="resource-title"&gt;Resource Title&lt;/h3&gt;
+        &lt;div class="resource-meta"&gt;
+            &lt;div class="resource-meta-item"&gt;
+                &lt;i class="fas fa-file-pdf"&gt;&lt;/i&gt; PDF
+            &lt;/div&gt;
+            &lt;div class="resource-meta-item"&gt;
+                &lt;i class="fas fa-download"&gt;&lt;/i&gt; Size
+            &lt;/div&gt;
+        &lt;/div&gt;
+        &lt;p class="resource-description"&gt;Description&lt;/p&gt;
+        &lt;div class="resource-actions"&gt;
+            &lt;button class="btn btn-primary"&gt;View&lt;/button&gt;
+            &lt;button class="btn btn-secondary"&gt;Download&lt;/button&gt;
+        &lt;/div&gt;
+    &lt;/div&gt;
+&lt;/div&gt;
+                </div>
+            </div>
+            <div class="step">
+                <div class="step-number">2</div>
+                <strong>Paste into the resources-grid section</strong>
+            </div>
+            <div class="step">
+                <div class="step-number">3</div>
+                <strong>Update:</strong>
+                <ul style="margin-top: 10px;">
+                    <li>Change class name: <code>notes</code>, <code>videos</code>, <code>practice</code>, or <code>guides</code></li>
+                    <li>Update subject name</li>
+                    <li>Update title and description</li>
+                    <li>Change file type (PDF, MP4, etc.)</li>
+                    <li>Update file size</li>
+                </ul>
+            </div>
+
+            <h3>Linking to Actual Files</h3>
+            <p>Currently, buttons show alerts. To actually link files, modify the buttons:</p>
+            <div class="code-block">
+&lt;!-- Instead of this --&gt;
+&lt;button class="btn btn-primary" onclick="alert('View')"&gt;View&lt;/button&gt;
+
+&lt;!-- Use this for downloading --&gt;
+&lt;a href="path/to/file.pdf" class="btn btn-primary" download&gt;Download&lt;/a&gt;
+
+&lt;!-- Or this for opening in new tab --&gt;
+&lt;a href="path/to/file.pdf" class="btn btn-primary" target="_blank"&gt;View&lt;/a&gt;
+            </div>
+
+            <h3>Organizing Resources by Subject</h3>
+            <p>Use the filter buttons to show different resource types. Students can click: All Resources, Notes, Videos, Practice, or Guides.</p>
+
+            <div class="btn-group">
+                <button class="btn btn-secondary" onclick="showSection('managing-results')">← Back</button>
+                <button class="btn btn-primary" onclick="showSection('testing')">Next: Testing →</button>
+            </div>
+        </div>
+
+        <!-- Testing Section -->
+        <div id="testing" class="guide-section">
+            <h2>🧪 Testing & Quality Assurance</h2>
+            
+            <h3>Testing Checklist</h3>
+            <ul class="checklist">
+                <li>All LMS pages are accessible from main navigation</li>
+                <li>All internal links work correctly</li>
+                <li>All buttons have hover effects</li>
+                <li>Mobile responsive design works on phones</li>
+                <li>No console errors (F12 → Console tab)</li>
+                <li>Images and icons display correctly</li>
+                <li>Text is readable with good contrast</li>
+                <li>Forms can be filled out (assignments, contact)</li>
+            </ul>
+
+            <h3>Desktop Testing Steps</h3>
+            <div class="step">
+                <div class="step-number">1</div>
+                <strong>Open index.html</strong> in your browser
+            </div>
+            <div class="step">
+                <div class="step-number">2</div>
+                <strong>Click "Student Portal"</strong> in navigation
+            </div>
+            <div class="step">
+                <div class="step-number">3</div>
+                <strong>Test each section:</strong>
+                <ul style="margin-top: 10px;">
+                    <li>My Classes → Check all grades load</li>
+                    <li>Assignments → Check filters work</li>
+                    <li>My Results → Check grades display</li>
+                    <li>Study Materials → Check downloads</li>
+                    <li>Teacher Directory → Check teacher info</li>
+                    <li>My Dashboard → Check progress bars</li>
+                </ul>
+            </div>
+            <div class="step">
+                <div class="step-number">4</div>
+                <strong>Test navigation back to main site</strong> - Use breadcrumb links
+            </div>
+
+            <h3>Mobile Testing Steps</h3>
+            <div class="step">
+                <div class="step-number">1</div>
+                <strong>On desktop:</strong> Right-click and select "Inspect" (or press F12)
+            </div>
+            <div class="step">
+                <div class="step-number">2</div>
+                <strong>Click the device toolbar icon</strong> (top-left of DevTools)
+            </div>
+            <div class="step">
+                <div class="step-number">3</div>
+                <strong>Select iPhone or Android</strong> and test each page
+            </div>
+            <div class="step">
+                <div class="step-number">4</div>
+                <strong>Verify:</strong>
+                <ul style="margin-top: 10px;">
+                    <li>Navigation menu opens/closes properly</li>
+                    <li>Cards stack vertically</li>
+                    <li>Text is readable without zooming</li>
+                    <li>Buttons are easy to click</li>
+                    <li>No horizontal scrolling</li>
+                </ul>
+            </div>
+
+            <h3>Browser Compatibility Testing</h3>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Browser</th>
+                        <th>Status</th>
+                        <th>Notes</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Chrome</td>
+                        <td>✅ Full Support</td>
+                        <td>Best compatibility</td>
+                    </tr>
+                    <tr>
+                        <td>Firefox</td>
+                        <td>✅ Full Support</td>
+                        <td>Excellent support</td>
+                    </tr>
+                    <tr>
+                        <td>Safari</td>
+                        <td>✅ Full Support</td>
+                        <td>Works on Mac/iOS</td>
+                    </tr>
+                    <tr>
+                        <td>Edge</td>
+                        <td>✅ Full Support</td>
+                        <td>Chromium-based</td>
+                    </tr>
+                    <tr>
+                        <td>IE 11</td>
+                        <td>❌ Not Supported</td>
+                        <td>Use modern browser</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <h3>Common Test Scenarios</h3>
+            <p><strong>Scenario 1: New Student First Login</strong></p>
+            <ul class="checklist">
+                <li>Student clicks "Student Portal" from homepage</li>
+                <li>Portal page loads with welcome message</li>
+                <li>Can navigate to classes section</li>
+                <li>Can view assignments</li>
+                <li>Can check results/grades</li>
+            </ul>
+
+            <p><strong>Scenario 2: Teacher Checking Submissions</strong></p>
+            <ul class="checklist">
+                <li>Can access assignments page</li>
+                <li>Can see which students submitted</li>
+                <li>Can see submission dates</li>
+                <li>Can provide feedback</li>
+            </ul>
+
+            <p><strong>Scenario 3: Mobile Parent Review</strong></p>
+            <ul class="checklist">
+                <li>Parent accesses on phone/tablet</li>
+                <li>Can view child's progress</li>
+                <li>Can check recent assignments</li>
+                <li>Can contact teachers</li>
+            </ul>
+
+            <div class="btn-group">
+                <button class="btn btn-secondary" onclick="showSection('managing-resources')">← Back</button>
+                <button class="btn btn-primary" onclick="showSection('troubleshooting')">Next: Troubleshooting →</button>
+            </div>
+        </div>
+
+        <!-- Troubleshooting Section -->
+        <div id="troubleshooting" class="guide-section">
+            <h2>🔧 Troubleshooting</h2>
+            
+            <h3>Pages Not Loading</h3>
+            <div class="warning">
+                <strong>Problem:</strong> When clicking LMS link, page doesn't load or shows 404 error
+            </div>
+            <p><strong>Solutions:</strong></p>
+            <ul class="checklist">
+                <li>Verify file names are correct: lms.html, classes.html, assignments.html, etc.</li>
+                <li>Check files are in same directory as index.html</li>
+                <li>Clear browser cache (Ctrl+Shift+Del or Cmd+Shift+Delete)</li>
+                <li>Try opening file directly from file explorer</li>
+                <li>Check file paths in href links match exactly</li>
+            </ul>
+
+            <h3>Styling/Layout Broken</h3>
+            <div class="warning">
+                <strong>Problem:</strong> Pages look ugly or content is misplaced
+            </div>
+            <p><strong>Solutions:</strong></p>
+            <ul class="checklist">
+                <li>Check styles.css is linked in every HTML file</li>
+                <li>Verify CSS file path is correct: &lt;link rel="stylesheet" href="styles.css"&gt;</li>
+                <li>Hard refresh page (Ctrl+F5 or Cmd+Shift+R)</li>
+                <li>Check browser console for CSS errors</li>
+                <li>Ensure no CSS class conflicts with existing styles</li>
+            </ul>
+
+            <h3>Navigation Menu Not Working</h3>
+            <div class="warning">
+                <strong>Problem:</strong> Hamburger menu doesn't open on mobile
+            </div>
+            <p><strong>Solutions:</strong></p>
+            <ul class="checklist">
+                <li>Check script.js is linked in HTML head</li>
+                <li>Open browser console and look for JavaScript errors</li>
+                <li>Verify hamburger element ID matches JavaScript reference</li>
+                <li>Test on different phone/browser</li>
+                <li>Clear browser cache completely</li>
+            </ul>
+
+            <h3>Database Integration Issues</h3>
+            <div class="warning">
+                <strong>Problem:</strong> Want to fetch real data from database instead of static HTML
+            </div>
+            <p><strong>Solutions:</strong></p>
+            <div class="info">
+                <strong>Current State:</strong> LMS uses static HTML with JavaScript objects<br>
+                <strong>Next Step:</strong> Connect to backend database using fetch() API<br>
+                <strong>How:</strong> Contact developer to create API endpoints
+            </div>
+
+            <h3>Performance Issues</h3>
+            <div class="warning">
+                <strong>Problem:</strong> Pages load slowly
+            </div>
+            <p><strong>Solutions:</strong></p>
+            <ul class="checklist">
+                <li>Optimize image sizes (convert to JPEG/WebP)</li>
+                <li>Enable browser caching</li>
+                <li>Minify CSS and JavaScript</li>
+                <li>Lazy load images below the fold</li>
+                <li>Check for unused CSS/JavaScript</li>
+            </ul>
+
+            <h3>Quick Debug Checklist</h3>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Issue</th>
+                        <th>Check First</th>
+                        <th>Solution</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Page won't load</td>
+                        <td>File exists & path correct</td>
+                        <td>Rename with relative path like ./lms.html</td>
+                    </tr>
+                    <tr>
+                        <td>Styles missing</td>
+                        <td>CSS linked in head</td>
+                        <td>Use absolute path: href="/alloo/styles.css"</td>
+                    </tr>
+                    <tr>
+                        <td>Links broken</td>
+                        <td>href attributes correct</td>
+                        <td>Test by right-click → Open Link</td>
+                    </tr>
+                    <tr>
+                        <td>Mobile menu broken</td>
+                        <td>script.js linked</td>
+                        <td>Check console for JavaScript errors</td>
+                    </tr>
+                    <tr>
+                        <td>Data not showing</td>
+                        <td>Check HTML content exists</td>
+                        <td>Inspect element to view source</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <div class="btn-group">
+                <button class="btn btn-secondary" onclick="showSection('testing')">← Back</button>
+                <button class="btn btn-primary" onclick="showSection('deployment')">Next: Deployment →</button>
+            </div>
+        </div>
+
+        <!-- Deployment Section -->
+        <div id="deployment" class="guide-section">
+            <h2>🚀 Deployment Guide</h2>
+            
+            <h3>Before Going Live</h3>
+            <ul class="checklist">
+                <li>Test all features on desktop and mobile</li>
+                <li>Check console for any JavaScript errors (F12)</li>
+                <li>Verify all links are working</li>
+                <li>Update contact information with real emails/phone</li>
+                <li>Update teacher profiles with your staff</li>
+                <li>Add real student data and grades</li>
+                <li>Test on multiple browsers</li>
+                <li>Get school approval on content</li>
+            </ul>
+
+            <h3>Deployment Options</h3>
+            <div class="comparison-table">
+                <div class="comparison-card">
+                    <h4>🌐 Shared Hosting</h4>
+                    <ul class="checklist">
+                        <li>Easiest option</li>
+                        <li>Cost: ~$5-15/month</li>
+                        <li>Examples: Bluehost, SiteGround</li>
+                        <li>Upload via FTP</li>
+                    </ul>
+                </div>
+                <div class="comparison-card">
+                    <h4>☁️ Cloud Hosting</h4>
+                    <ul class="checklist">
+                        <li>Most flexible</li>
+                        <li>Cost: $1-50+/month</li>
+                        <li>Examples: AWS, Google Cloud, DigitalOcean</li>
+                        <li>More technical setup</li>
+                    </ul>
+                </div>
+                <div class="comparison-card">
+                    <h4>🔗 GitHub Pages</h4>
+                    <ul class="checklist">
+                        <li>Free hosting</li>
+                        <li>Perfect for static sites</li>
+                        <li>Great for portfolio</li>
+                        <li>Requires Git knowledge</li>
+                    </ul>
+                </div>
+                <div class="comparison-card">
+                    <h4>📱 WordPress</h4>
+                    <ul class="checklist">
+                        <li>All-in-one platform</li>
+                        <li>Easy content management</li>
+                        <li>Cost: $10-50+/month</li>
+                        <li>Less technical control</li>
+                    </ul>
+                </div>
+            </div>
+
+            <h3>Step-by-Step Deployment to Shared Hosting</h3>
+            <div class="step">
+                <div class="step-number">1</div>
+                <strong>Purchase hosting account & domain</strong>
+                <p style="margin-top: 10px;">Choose provider, buy domain, set up hosting</p>
+            </div>
+            <div class="step">
+                <div class="step-number">2</div>
+                <strong>Download FTP client</strong>
+                <p style="margin-top: 10px;">FileZilla (free) or Cyberduck (free)</p>
+            </div>
+            <div class="step">
+                <div class="step-number">3</div>
+                <strong>Connect to host via FTP</strong>
+                <div class="code-block">
+Host: your-domain.com (or FTP address from host)
+Username: Your FTP username
+Password: Your FTP password
+Port: 21 (usually)
+                </div>
+            </div>
+            <div class="step">
+                <div class="step-number">4</div>
+                <strong>Upload all files to public_html folder</strong>
+                <ul style="margin-top: 10px;">
+                    <li>index.html</li>
+                    <li>lms.html</li>
+                    <li>classes.html</li>
+                    <li>assignments.html</li>
+                    <li>results.html</li>
+                    <li>resources.html</li>
+                    <li>teachers.html</li>
+                    <li>student-dashboard.html</li>
+                    <li>styles.css</li>
+                    <li>script.js</li>
+                    <li>All other existing files</li>
+                </ul>
+            </div>
+            <div class="step">
+                <div class="step-number">5</div>
+                <strong>Set file permissions</strong>
+                <div class="code-block">
+Files: 644
+Folders: 755
+(Do this in FTP client right-click menu)
+                </div>
+            </div>
+            <div class="step">
+                <div class="step-number">6</div>
+                <strong>Access your domain</strong>
+                <p style="margin-top: 10px;">Visit https://yourdomain.com and test everything</p>
+            </div>
+
+            <h3>SSL Certificate (HTTPS)</h3>
+            <div class="info">
+                <strong>Important:</strong> Always use HTTPS for student data<br>
+                Most hosts provide free SSL with hosting<br>
+                Enables secure communication
+            </div>
+
+            <h3>Domain Setup</h3>
+            <ul class="checklist">
+                <li>Recommended: albertschoolkutus.co.ke or similar</li>
+                <li>Point domain to hosting nameservers</li>
+                <li>Wait 24-48 hours for DNS to propagate</li>
+                <li>Test with your domain name</li>
+            </ul>
+
+            <h3>Post-Launch Checklist</h3>
+            <ul class="checklist">
+                <li>Monitor website performance</li>
+                <li>Check error logs regularly</li>
+                <li>Backup files weekly</li>
+                <li>Update student information regularly</li>
+                <li>Add new assignments/results as needed</li>
+                <li>Gather user feedback</li>
+                <li>Update teachers' contact info</li>
+                <li>Refresh study materials</li>
+            </ul>
+
+            <h3>Maintenance Schedule</h3>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Frequency</th>
+                        <th>Task</th>
+                        <th>Owner</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Daily</td>
+                        <td>Check for errors in logs</td>
+                        <td>Admin</td>
+                    </tr>
+                    <tr>
+                        <td>Weekly</td>
+                        <td>Backup files</td>
+                        <td>Admin</td>
+                    </tr>
+                    <tr>
+                        <td>Weekly</td>
+                        <td>Update assignments</td>
+                        <td>Teacher</td>
+                    </tr>
+                    <tr>
+                        <td>Monthly</td>
+                        <td>Update student results</td>
+                        <td>Admin</td>
+                    </tr>
+                    <tr>
+                        <td>Monthly</td>
+                        <td>Review performance</td>
+                        <td>Admin</td>
+                    </tr>
+                    <tr>
+                        <td>Quarterly</td>
+                        <td>Update study materials</td>
+                        <td>Teacher</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <div class="btn-group">
+                <button class="btn btn-secondary" onclick="showSection('troubleshooting')">← Back</button>
+                <button class="btn btn-primary" onclick="showSection('overview')">Start Over</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function showSection(sectionId) {
+            event.preventDefault();
+            
+            // Hide all sections
+            document.querySelectorAll('.guide-section').forEach(section => {
+                section.classList.remove('active');
+            });
+            
+            // Show selected section
+            document.getElementById(sectionId).classList.add('active');
+            
+            // Update active nav link
+            document.querySelectorAll('.sidebar a').forEach(link => {
+                link.classList.remove('active');
+            });
+            event.target.classList.add('active');
+            
+            // Scroll to top
+            window.scrollTo(0, 0);
+        }
+
+        // Mobile sidebar toggle
+        document.addEventListener('DOMContentLoaded', function() {
+            const sidebarLinks = document.querySelectorAll('.sidebar a');
+            sidebarLinks[0].classList.add('active');
+        });
+    </script>
+</body>
+</html>

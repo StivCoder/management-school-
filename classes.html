@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="My Classes - Access your classroom materials and courses at Albert School Kutus">
+    <meta name="robots" content="noindex, follow">
+    <title>My Classes - Albert School Kutus Student Portal</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        .classes-hero {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 40px 0;
+        }
+
+        .classes-container {
+            padding: 40px 0;
+            background: #f9fafb;
+            min-height: 600px;
+        }
+
+        .classes-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 25px;
+            margin-bottom: 40px;
+        }
+
+        .class-card {
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transition: all 0.3s ease;
+            border-left: 5px solid;
+        }
+
+        .class-card:hover {
+            transform: translateY(-8px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .class-card.grade1 { border-left-color: #667eea; }
+        .class-card.grade2 { border-left-color: #764ba2; }
+        .class-card.grade3 { border-left-color: #f59e0b; }
+        .class-card.grade4 { border-left-color: #10b981; }
+
+        .class-card-header {
+            padding: 20px;
+            color: white;
+            text-align: center;
+        }
+
+        .class-card.grade1 .class-card-header { background: #667eea; }
+        .class-card.grade2 .class-card-header { background: #764ba2; }
+        .class-card.grade3 .class-card-header { background: #f59e0b; }
+        .class-card.grade4 .class-card-header { background: #10b981; }
+
+        .class-card-header h3 {
+            font-size: 1.4rem;
+            margin-bottom: 5px;
+            font-weight: 700;
+        }
+
+        .class-card-header p {
+            font-size: 0.9rem;
+            opacity: 0.9;
+            margin: 0;
+        }
+
+        .class-card-body {
+            padding: 20px;
+        }
+
+        .class-info {
+            margin-bottom: 15px;
+            padding-bottom: 15px;
+            border-bottom: 1px solid #e5e7eb;
+        }
+
+        .class-info:last-child {
+            border-bottom: none;
+            margin-bottom: 0;
+            padding-bottom: 0;
+        }
+
+        .class-info-label {
+            font-size: 0.8rem;
+            color: #6b7280;
+            font-weight: 600;
+            text-transform: uppercase;
+            margin-bottom: 5px;
+        }
+
+        .class-info-value {
+            font-size: 1rem;
+            color: #1f2937;
+            font-weight: 600;
+        }
+
+        .class-card-footer {
+            display: flex;
+            gap: 10px;
+            margin-top: 15px;
+        }
+
+        .class-card .btn {
+            flex: 1;
+            padding: 10px 15px;
+            font-size: 0.85rem;
+        }
+
+        @media (max-width: 768px) {
+            .classes-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .class-card-header h3 {
+                font-size: 1.2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="container">
+            <div class="nav-wrapper">
+                <div class="logo">
+                    <span class="logo-text">Albert School Kutus</span>
+                </div>
+                <button class="hamburger" id="hamburger">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+                <ul class="nav-menu" id="navMenu">
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="lms.html">Student Portal</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="classes-hero">
+        <div class="container">
+            <h1>My Classes</h1>
+            <p>Access your classroom materials, subjects, and course content</p>
+            <a href="lms.html" class="btn btn-secondary" style="margin-top: 15px;">← Back to Portal</a>
+        </div>
+    </section>
+
+    <!-- Classes Content -->
+    <section class="classes-container">
+        <div class="container">
+            <div class="classes-grid">
+                <!-- Grade 1 Classes -->
+                <div class="class-card grade1">
+                    <div class="class-card-header">
+                        <h3>Grade 1</h3>
+                        <p>Primary Section</p>
+                    </div>
+                    <div class="class-card-body">
+                        <div class="class-info">
+                            <div class="class-info-label">Class Teacher</div>
+                            <div class="class-info-value">Ms. Jane Wanjiru</div>
+                        </div>
+                        <div class="class-info">
+                            <div class="class-info-label">Strength</div>
+                            <div class="class-info-value">45 Students</div>
+                        </div>
+                        <div class="class-info">
+                            <div class="class-info-label">Room</div>
+                            <div class="class-info-value">Block A - Room 101</div>
+                        </div>
+                        <div class="class-card-footer">
+                            <button class="btn btn-primary" style="cursor: pointer;">Class Details</button>
+                            <button class="btn btn-secondary" style="cursor: pointer;">Materials</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Grade 4 Classes -->
+                <div class="class-card grade2">
+                    <div class="class-card-header">
+                        <h3>Grade 4</h3>
+                        <p>Primary Section</p>
+                    </div>
+                    <div class="class-card-body">
+                        <div class="class-info">
+                            <div class="class-info-label">Class Teacher</div>
+                            <div class="class-info-value">Mr. Peter Karanja</div>
+                        </div>
+                        <div class="class-info">
+                            <div class="class-info-label">Strength</div>
+                            <div class="class-info-value">52 Students</div>
+                        </div>
+                        <div class="class-info">
+                            <div class="class-info-label">Room</div>
+                            <div class="class-info-value">Block B - Room 205</div>
+                        </div>
+                        <div class="class-card-footer">
+                            <button class="btn btn-primary" style="cursor: pointer;">Class Details</button>
+                            <button class="btn btn-secondary" style="cursor: pointer;">Materials</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Grade 7 Classes -->
+                <div class="class-card grade3">
+                    <div class="class-card-header">
+                        <h3>Grade 7</h3>
+                        <p>Junior Secondary</p>
+                    </div>
+                    <div class="class-card-body">
+                        <div class="class-info">
+                            <div class="class-info-label">Class Teacher</div>
+                            <div class="class-info-value">Mr. David Mwangi</div>
+                        </div>
+                        <div class="class-info">
+                            <div class="class-info-label">Strength</div>
+                            <div class="class-info-value">48 Students</div>
+                        </div>
+                        <div class="class-info">
+                            <div class="class-info-label">Room</div>
+                            <div class="class-info-value">Block C - Room 301</div>
+                        </div>
+                        <div class="class-card-footer">
+                            <button class="btn btn-primary" style="cursor: pointer;">Class Details</button>
+                            <button class="btn btn-secondary" style="cursor: pointer;">Materials</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Grade 9 Classes -->
+                <div class="class-card grade4">
+                    <div class="class-card-header">
+                        <h3>Grade 9</h3>
+                        <p>Junior Secondary</p>
+                    </div>
+                    <div class="class-card-body">
+                        <div class="class-info">
+                            <div class="class-info-label">Class Teacher</div>
+                            <div class="class-info-value">Ms. Grace Kipchoge</div>
+                        </div>
+                        <div class="class-info">
+                            <div class="class-info-label">Strength</div>
+                            <div class="class-info-value">50 Students</div>
+                        </div>
+                        <div class="class-info">
+                            <div class="class-info-label">Room</div>
+                            <div class="class-info-value">Block D - Room 401</div>
+                        </div>
+                        <div class="class-card-footer">
+                            <button class="btn btn-primary" style="cursor: pointer;">Class Details</button>
+                            <button class="btn btn-secondary" style="cursor: pointer;">Materials</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>Albert School Kutus</h3>
+                    <p>Nurturing Talents, Building Character</p>
+                </div>
+                <div class="footer-section">
+                    <h3>Quick Links</h3>
+                    <ul>
+                        <li><a href="lms.html">Student Portal</a></li>
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="contact.html">Contact</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h3>Support</h3>
+                    <p>Phone: +254 768 539 745</p>
+                    <p>Email: info@albertschool.ac.ke</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 Albert School Kutus LMS. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <a href="https://wa.me/254768539745?text=I%20need%20help%20with%20my%20classes" 
+       class="whatsapp-button" target="_blank" rel="noopener noreferrer">
+        <i class="fab fa-whatsapp"></i>
+    </a>
+
+    <script src="script.js"></script>
+</body>
+</html>

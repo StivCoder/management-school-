@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Gallery - Albert School Kutus. View photos of our classrooms, facilities, sports, events, and student activities. Explore our modern learning environment.">
+    <meta name="keywords" content="Albert School Kutus gallery, school facilities, classrooms, sports, events, student activities, school photos">
+    <meta name="author" content="Albert School Kutus">
+    <meta name="robots" content="index, follow">
+    
+    <!-- Open Graph Tags -->
+    <meta property="og:title" content="Gallery - Albert School Kutus">
+    <meta property="og:description" content="Explore our modern facilities, classrooms, sports, and student activities at Albert School Kutus.">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://albertschoolkutus.example.com/gallery.html">
+    <meta property="og:image" content="https://zcuulclnqykeboaitxqf.supabase.co/storage/v1/object/public/event-images/gallery-science-lab.jpg">
+    
+    <!-- Twitter Card Tags -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Gallery - Albert School Kutus">
+    <meta name="twitter:description" content="Explore our school facilities and student activities">
+    
+    <title>Gallery - Albert School Kutus | Modern Facilities & Activities</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="canonical" href="https://albertschoolkutus.example.com/gallery.html">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="container">
+            <div class="nav-wrapper">
+                <div class="logo">
+                    <span class="logo-text">Albert School Kutus</span>
+                </div>
+                <button class="hamburger" id="hamburger">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+                <ul class="nav-menu" id="navMenu">
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="about.html">About</a></li>
+                    <li><a href="gallery.html">Gallery</a></li>
+                    <li><a href="calendar.html">Calendar</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                    <li><a href="admission.html">Admissions</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Page Header -->
+    <section class="page-header">
+        <div class="container">
+            <h1>Gallery</h1>
+            <p>Explore Our School Life & Facilities</p>
+        </div>
+    </section>
+
+    <!-- Gallery Filters -->
+    <section class="gallery-filters">
+        <div class="container">
+            <div class="filter-buttons">
+                <button class="filter-btn active" data-filter="all">All</button>
+                <button class="filter-btn" data-filter="academics">Academics</button>
+                <button class="filter-btn" data-filter="events">Events</button>
+                <button class="filter-btn" data-filter="facilities">Facilities</button>
+                <button class="filter-btn" data-filter="sports">Sports</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Gallery Grid -->
+    <section class="gallery-section">
+        <div class="container">
+            <div class="gallery-grid">
+                <!-- Academics -->
+                <div class="gallery-item" data-category="academics">
+                    <div class="gallery-image-wrapper">
+                        <img src="https://zcuulclnqykeboaitxqf.supabase.co/storage/v1/object/public/event-images/gallery-science-lab.jpg" alt="Science Laboratory">
+                        <div class="gallery-overlay">
+                            <span class="gallery-zoom" onclick="openModal(this)">🔍</span>
+                        </div>
+                    </div>
+                    <div class="gallery-info">
+                        <h3>Science Laboratory</h3>
+                        <p>State-of-the-art science lab equipped for hands-on learning</p>
+                    </div>
+                </div>
+
+                <div class="gallery-item" data-category="academics">
+                    <div class="gallery-image-wrapper">
+                        <img src="https://zcuulclnqykeboaitxqf.supabase.co/storage/v1/object/public/event-images/gallery-classroom.jpg" alt="Active Classroom Learning">
+                        <div class="gallery-overlay">
+                            <span class="gallery-zoom" onclick="openModal(this)">🔍</span>
+                        </div>
+                    </div>
+                    <div class="gallery-info">
+                        <h3>Classroom Learning</h3>
+                        <p>Interactive and engaging classroom sessions</p>
+                    </div>
+                </div>
+
+                <div class="gallery-item" data-category="academics">
+                    <div class="gallery-image-wrapper">
+                        <img src="https://zcuulclnqykeboaitxqf.supabase.co/storage/v1/object/public/event-images/gallery-computer-lab.jpg" alt="Computer Lab">
+                        <div class="gallery-overlay">
+                            <span class="gallery-zoom" onclick="openModal(this)">🔍</span>
+                        </div>
+                    </div>
+                    <div class="gallery-info">
+                        <h3>Computer Lab</h3>
+                        <p>Modern computer facilities for digital literacy</p>
+                    </div>
+                </div>
+
+                <div class="gallery-item" data-category="academics">
+                    <div class="gallery-image-wrapper">
+                        <img src="https://zcuulclnqykeboaitxqf.supabase.co/storage/v1/object/public/event-images/gallery-library.jpg" alt="Library Study">
+                        <div class="gallery-overlay">
+                            <span class="gallery-zoom" onclick="openModal(this)">🔍</span>
+                        </div>
+                    </div>
+                    <div class="gallery-info">
+                        <h3>Library</h3>
+                        <p>Well-stocked library for research and reading</p>
+                    </div>
+                </div>
+
+                <!-- Events -->
+                <div class="gallery-item" data-category="events">
+                    <div class="gallery-image-wrapper">
+                        <img src="https://zcuulclnqykeboaitxqf.supabase.co/storage/v1/object/public/event-images/0.29438274938602815.jpeg" alt="Music Recital">
+                        <div class="gallery-overlay">
+                            <span class="gallery-zoom" onclick="openModal(this)">🔍</span>
+                        </div>
+                    </div>
+                    <div class="gallery-info">
+                        <h3>Music Recital</h3>
+                        <p>Students showcasing their musical talents</p>
+                    </div>
+                </div>
+
+                <div class="gallery-item" data-category="events">
+                    <div class="gallery-image-wrapper">
+                        <img src="https://zcuulclnqykeboaitxqf.supabase.co/storage/v1/object/public/event-images/0.4072103255273618.png" alt="Assembly">
+                        <div class="gallery-overlay">
+                            <span class="gallery-zoom" onclick="openModal(this)">🔍</span>
+                        </div>
+                    </div>
+                    <div class="gallery-info">
+                        <h3>Assembly</h3>
+                        <p>School assembly and flag raising ceremony</p>
+                    </div>
+                </div>
+
+                <div class="gallery-item" data-category="events">
+                    <div class="gallery-image-wrapper">
+                        <img src="https://zcuulclnqykeboaitxqf.supabase.co/storage/v1/object/public/event-images/gallery-art-class.jpg" alt="Creative Arts">
+                        <div class="gallery-overlay">
+                            <span class="gallery-zoom" onclick="openModal(this)">🔍</span>
+                        </div>
+                    </div>
+                    <div class="gallery-info">
+                        <h3>Creative Arts</h3>
+                        <p>Art and creativity expression sessions</p>
+                    </div>
+                </div>
+
+                <!-- Facilities -->
+                <div class="gallery-item" data-category="facilities">
+                    <div class="gallery-image-wrapper">
+                        <img src="https://zcuulclnqykeboaitxqf.supabase.co/storage/v1/object/public/event-images/gallery-playground.jpg" alt="Sports & Recreation">
+                        <div class="gallery-overlay">
+                            <span class="gallery-zoom" onclick="openModal(this)">🔍</span>
+                        </div>
+                    </div>
+                    <div class="gallery-info">
+                        <h3>Sports & Recreation</h3>
+                        <p>Playground and outdoor recreational facilities</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Modal for Image Zoom -->
+    <div id="imageModal" class="modal">
+        <button class="modal-close" onclick="closeModal()">&times;</button>
+        <img class="modal-image" id="modalImage" src="" alt="">
+    </div>
+
+    <!-- CTA Section -->
+    <section class="cta-section">
+        <div class="container">
+            <h2>Discover More About Our School</h2>
+            <p>Visit us to experience the Albert School Kutus difference firsthand</p>
+            <div class="cta-buttons">
+                <a href="contact.html" class="btn btn-primary">Schedule a Visit</a>
+                <a href="admission.html" class="btn btn-secondary">Apply Now</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>Albert School Kutus</h3>
+                    <p>Nurturing Talents, Building Character</p>
+                    <p>Private Day School offering Playgroup to Grade 9 under the CBC curriculum.</p>
+                </div>
+                <div class="footer-section">
+                    <h3>Quick Links</h3>
+                    <ul>
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="about.html">About</a></li>
+                        <li><a href="calendar.html">Calendar</a></li>
+                        <li><a href="contact.html">Contact</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h3>Follow Us</h3>
+                    <div class="social-links">
+                        <a href="https://www.facebook.com/albertschoolkutus" target="_blank">Facebook</a>
+                        <a href="https://twitter.com/albertschoolke" target="_blank">Twitter</a>
+                        <a href="https://www.instagram.com/albertschoolkutus" target="_blank">Instagram</a>
+                        <a href="https://www.tiktok.com/@albertschoolkutus" target="_blank">TikTok</a>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 Albert School Kutus. All rights reserved.</p>
+                <p>Website developed by <strong>Stiv Tech Solutions</strong> • Contact: 0768 539 745</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+    <script>
+        // Gallery Filter Functionality
+        document.querySelectorAll('.filter-btn').forEach(btn => {
+            btn.addEventListener('click', function() {
+                const filter = this.dataset.filter;
+                
+                // Update active button
+                document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+                this.classList.add('active');
+                
+                // Filter gallery items
+                document.querySelectorAll('.gallery-item').forEach(item => {
+                    if (filter === 'all' || item.dataset.category === filter) {
+                        item.style.display = 'block';
+                        setTimeout(() => item.style.opacity = '1', 10);
+                    } else {
+                        item.style.opacity = '0';
+                        setTimeout(() => item.style.display = 'none', 300);
+                    }
+                });
+            });
+        });
+
+        // Modal Functions
+        function openModal(element) {
+            const modal = document.getElementById('imageModal');
+            const modalImage = document.getElementById('modalImage');
+            const img = element.closest('.gallery-image-wrapper').querySelector('img');
+            modalImage.src = img.src;
+            modal.style.display = 'block';
+        }
+
+        function closeModal() {
+            document.getElementById('imageModal').style.display = 'none';
+        }
+
+        window.onclick = function(event) {
+            const modal = document.getElementById('imageModal');
+            if (event.target === modal) {
+                modal.style.display = 'none';
+            }
+        }
+    </script>
+
+    <!-- WhatsApp Floating Button -->
+    <a href="https://wa.me/254768539745?text=Hello%20Albert%20School%20Kutus%2C%20I%20would%20like%20to%20inquire%20about%20admission" 
+       class="whatsapp-button" 
+       target="_blank" 
+       rel="noopener noreferrer" 
+       title="Chat with us on WhatsApp">
+        <i class="fab fa-whatsapp"></i>
+    </a>
+</body>
+</html>

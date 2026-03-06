@@ -1,0 +1,2418 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Backend Integration Guide for Albert School LMS">
+    <title>Backend Integration Guide - Albert School LMS</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #f0f4f8;
+            color: #1f2937;
+            line-height: 1.6;
+        }
+
+        .navbar {
+            background: linear-gradient(135deg, #2d3748 0%, #1a202c 100%);
+            color: white;
+            padding: 20px 0;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.2);
+        }
+
+        .navbar h1 {
+            font-size: 1.8rem;
+            font-weight: 700;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .content-wrapper {
+            display: grid;
+            grid-template-columns: 280px 1fr;
+            gap: 30px;
+            margin: 40px 0;
+        }
+
+        .sidebar {
+            background: white;
+            padding: 25px;
+            border-radius: 12px;
+            height: fit-content;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+            position: sticky;
+            top: 100px;
+        }
+
+        .sidebar h3 {
+            font-size: 0.9rem;
+            color: #6b7280;
+            text-transform: uppercase;
+            margin-bottom: 20px;
+            margin-top: 25px;
+            font-weight: 700;
+            letter-spacing: 0.5px;
+        }
+
+        .sidebar h3:first-child {
+            margin-top: 0;
+        }
+
+        .sidebar a {
+            display: block;
+            padding: 10px 15px;
+            color: #4b5563;
+            text-decoration: none;
+            border-radius: 8px;
+            margin-bottom: 8px;
+            transition: all 0.3s ease;
+            font-size: 0.9rem;
+            border-left: 3px solid transparent;
+        }
+
+        .sidebar a:hover {
+            background: #f3f4f6;
+            color: #2d3748;
+            border-left-color: #667eea;
+            padding-left: 20px;
+        }
+
+        .sidebar a.active {
+            background: #eef2ff;
+            color: #667eea;
+            font-weight: 600;
+            border-left-color: #667eea;
+        }
+
+        .main-content {
+            background: white;
+            border-radius: 12px;
+            padding: 40px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+        }
+
+        .section {
+            display: none;
+        }
+
+        .section.active {
+            display: block;
+        }
+
+        h2 {
+            color: #2d3748;
+            font-size: 2.2rem;
+            margin-bottom: 25px;
+            border-bottom: 3px solid #667eea;
+            padding-bottom: 15px;
+        }
+
+        h3 {
+            color: #374151;
+            font-size: 1.5rem;
+            margin-top: 30px;
+            margin-bottom: 15px;
+        }
+
+        h4 {
+            color: #4b5563;
+            font-size: 1.1rem;
+            margin-top: 20px;
+            margin-bottom: 10px;
+        }
+
+        .step {
+            background: #f9fafb;
+            border-left: 4px solid #667eea;
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 8px;
+        }
+
+        .step-number {
+            background: #667eea;
+            color: white;
+            width: 35px;
+            height: 35px;
+            border-radius: 50%;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            margin-right: 12px;
+            margin-bottom: 10px;
+        }
+
+        code {
+            background: #f3f4f6;
+            color: #6d28d9;
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-family: 'Courier New', monospace;
+            font-size: 0.9em;
+        }
+
+        .code-block {
+            background: #1f2937;
+            color: #e5e7eb;
+            padding: 20px;
+            border-radius: 8px;
+            overflow-x: auto;
+            margin: 20px 0;
+            font-family: 'Courier New', monospace;
+            font-size: 0.85rem;
+            line-height: 1.6;
+            border-left: 4px solid #667eea;
+        }
+
+        .code-block.json {
+            color: #60a5fa;
+        }
+
+        .tip, .warning, .info, .success {
+            padding: 15px;
+            border-radius: 8px;
+            margin: 20px 0;
+            border-left: 4px solid;
+        }
+
+        .tip {
+            background: #dcfce7;
+            border-left-color: #16a34a;
+            color: #15803d;
+        }
+
+        .warning {
+            background: #fee2e2;
+            border-left-color: #dc2626;
+            color: #991b1b;
+        }
+
+        .info {
+            background: #dbeafe;
+            border-left-color: #2563eb;
+            color: #1e40af;
+        }
+
+        .success {
+            background: #d1fae5;
+            border-left-color: #059669;
+            color: #065f46;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+        }
+
+        th, td {
+            padding: 12px;
+            text-align: left;
+            border-bottom: 1px solid #e5e7eb;
+        }
+
+        th {
+            background: #f9fafb;
+            font-weight: 600;
+            color: #374151;
+        }
+
+        tr:hover {
+            background: #f9fafb;
+        }
+
+        .api-endpoint {
+            background: #f9fafb;
+            padding: 15px;
+            border-radius: 8px;
+            margin: 15px 0;
+            border-left: 4px solid #667eea;
+            font-family: 'Courier New', monospace;
+        }
+
+        .method {
+            display: inline-block;
+            padding: 4px 8px;
+            border-radius: 4px;
+            font-weight: 700;
+            font-size: 0.85rem;
+            margin-right: 10px;
+        }
+
+        .method.get {
+            background: #dbeafe;
+            color: #1e40af;
+        }
+
+        .method.post {
+            background: #dcfce7;
+            color: #065f46;
+        }
+
+        .method.put {
+            background: #fef3c7;
+            color: #92400e;
+        }
+
+        .method.delete {
+            background: #fee2e2;
+            color: #7f1d1d;
+        }
+
+        .architecture-diagram {
+            background: #f9fafb;
+            border: 2px solid #e5e7eb;
+            border-radius: 8px;
+            padding: 20px;
+            margin: 20px 0;
+            font-family: 'Courier New', monospace;
+            font-size: 0.85rem;
+            overflow-x: auto;
+        }
+
+        .checklist {
+            list-style: none;
+            margin: 15px 0;
+        }
+
+        .checklist li {
+            padding: 8px 0;
+            border-bottom: 1px solid #f3f4f6;
+            display: flex;
+            align-items: center;
+        }
+
+        .checklist li::before {
+            content: "✓";
+            color: #10b981;
+            font-weight: 700;
+            margin-right: 10px;
+            font-size: 1.2rem;
+        }
+
+        .btn-group {
+            display: flex;
+            gap: 10px;
+            margin-top: 30px;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            padding: 10px 20px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 600;
+            text-decoration: none;
+            display: inline-block;
+            transition: all 0.3s ease;
+        }
+
+        .btn-primary {
+            background: #667eea;
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: #5a67d8;
+            transform: translateY(-2px);
+        }
+
+        .btn-secondary {
+            background: #e5e7eb;
+            color: #1f2937;
+        }
+
+        .btn-secondary:hover {
+            background: #d1d5db;
+        }
+
+        .comparison-table {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 20px;
+            margin: 20px 0;
+        }
+
+        .comparison-card {
+            background: #f9fafb;
+            padding: 20px;
+            border-radius: 8px;
+            border: 2px solid #e5e7eb;
+        }
+
+        .comparison-card h4 {
+            color: #667eea;
+            margin-bottom: 15px;
+            margin-top: 0;
+        }
+
+        .feature-list {
+            margin: 15px 0;
+        }
+
+        .feature-list li {
+            padding: 8px 0;
+            border-bottom: 1px solid #f3f4f6;
+        }
+
+        .feature-list li:last-child {
+            border-bottom: none;
+        }
+
+        @media (max-width: 1024px) {
+            .content-wrapper {
+                grid-template-columns: 1fr;
+            }
+
+            .sidebar {
+                position: static;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .main-content {
+                padding: 20px;
+            }
+
+            h2 {
+                font-size: 1.8rem;
+            }
+
+            h3 {
+                font-size: 1.3rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="navbar">
+        <div class="container">
+            <h1>🔗 Backend & Database Integration Guide</h1>
+            <p style="opacity: 0.9; margin-top: 5px;">Complete guide for connecting 500+ users to your LMS</p>
+        </div>
+    </div>
+
+    <div class="container">
+        <div class="content-wrapper">
+            <!-- Sidebar Navigation -->
+            <div class="sidebar">
+                <h3>📚 Sections</h3>
+                <a href="#" onclick="showSection('overview')" class="nav-link active">Overview</a>
+                <a href="#" onclick="showSection('architecture')" class="nav-link">Architecture</a>
+                <a href="#" onclick="showSection('database')" class="nav-link">Database Setup</a>
+                <a href="#" onclick="showSection('backend')" class="nav-link">Backend Setup</a>
+                <a href="#" onclick="showSection('api')" class="nav-link">API Endpoints</a>
+                <a href="#" onclick="showSection('frontend-api')" class="nav-link">Frontend Integration</a>
+                <a href="#" onclick="showSection('authentication')" class="nav-link">Authentication</a>
+                <a href="#" onclick="showSection('deployment')" class="nav-link">Deployment</a>
+                <a href="#" onclick="showSection('security')" class="nav-link">Security</a>
+                <a href="#" onclick="showSection('scaling')" class="nav-link">Scaling</a>
+            </div>
+
+            <!-- Main Content -->
+            <div class="main-content">
+                <!-- Overview Section -->
+                <div id="overview" class="section active">
+                    <h2>🎯 Integration Overview</h2>
+                    
+                    <p>Your LMS is currently <strong>frontend-only</strong> with static data. This guide will help you:</p>
+                    <ul class="checklist">
+                        <li>Connect a backend server (Node.js, Python, PHP, etc.)</li>
+                        <li>Set up a database (MySQL, PostgreSQL, MongoDB)</li>
+                        <li>Replace hardcoded data with dynamic data from server</li>
+                        <li>Add user authentication & authorization</li>
+                        <li>Enable 500+ concurrent users</li>
+                        <li>Secure student data</li>
+                        <li>Deploy to production</li>
+                    </ul>
+
+                    <h3>Current vs Target Architecture</h3>
+                    <div class="comparison-table">
+                        <div class="comparison-card">
+                            <h4>Current (Frontend Only)</h4>
+                            <ul class="feature-list">
+                                <li>HTML/CSS/JavaScript files</li>
+                                <li>Static data in HTML</li>
+                                <li>No authentication</li>
+                                <li>Single user experience</li>
+                                <li>No data persistence</li>
+                                <li>Limited to 1-10 users</li>
+                            </ul>
+                        </div>
+                        <div class="comparison-card">
+                            <h4>Target (Full Stack)</h4>
+                            <ul class="feature-list">
+                                <li>Frontend + Backend + Database</li>
+                                <li>Dynamic data from server</li>
+                                <li>User authentication & roles</li>
+                                <li>Personalized experience</li>
+                                <li>Secure data storage</li>
+                                <li>Supports 500+ concurrent users</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <h3>Technology Stack Options</h3>
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Stack</th>
+                                <th>Cost</th>
+                                <th>Difficulty</th>
+                                <th>Best For</th>
+                                <th>Recommended?</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><strong>Node.js + MongoDB</strong></td>
+                                <td>Free to $50/mo</td>
+                                <td>Moderate</td>
+                                <td>JavaScript developers, startups</td>
+                                <td>✅ Recommended</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Node.js + PostgreSQL</strong></td>
+                                <td>Free to $100/mo</td>
+                                <td>Moderate</td>
+                                <td>Enterprise, reliability</td>
+                                <td>✅ Recommended</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Python + Django</strong></td>
+                                <td>Free to $50/mo</td>
+                                <td>Moderate-High</td>
+                                <td>Rapid development, team scaling</td>
+                                <td>✅ Good</td>
+                            </tr>
+                            <tr>
+                                <td><strong>PHP + MySQL</strong></td>
+                                <td>Free to $30/mo</td>
+                                <td>Easy</td>
+                                <td>Shared hosting, simple apps</td>
+                                <td>⚠️ Legacy</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Java + Spring Boot</strong></td>
+                                <td>Free to $200/mo</td>
+                                <td>Hard</td>
+                                <td>Large enterprise systems</td>
+                                <td>⚠️ Overkill</td>
+                            </tr>
+                        </tbody>
+                    </table>
+
+                    <div class="success">
+                        <strong>✓ Recommendation for Albert School:</strong><br>
+                        <strong>Node.js + PostgreSQL</strong><br>
+                        - Easy to learn if you know JavaScript already<br>
+                        - Handles 500+ users easily<br>
+                        - Free hosting options available (Render, Railway)<br>
+                        - Growing community and resources
+                    </div>
+
+                    <h3>What You'll Need</h3>
+                    <ul class="checklist">
+                        <li>Backend server (Node.js, Python, etc.)</li>
+                        <li>Database (PostgreSQL or MongoDB)</li>
+                        <li>Hosting service (Render, Railway, DigitalOcean, etc.)</li>
+                        <li>API documentation tool (Postman)</li>
+                        <li>Basic understanding of REST APIs</li>
+                        <li>SSL certificate for HTTPS</li>
+                        <li>Email service for notifications</li>
+                    </ul>
+
+                    <div class="btn-group">
+                        <button class="btn btn-primary" onclick="showSection('architecture')">Next: Architecture →</button>
+                    </div>
+                </div>
+
+                <!-- Architecture Section -->
+                <div id="architecture" class="section">
+                    <h2>🏗️ System Architecture</h2>
+                    
+                    <h3>High-Level Architecture</h3>
+                    <div class="architecture-diagram">
+┌─────────────────────────────────────────────────────────────┐
+│                    USERS (Students, Teachers, Parents)       │
+│                          (500+ users)                        │
+└────────────────────────┬────────────────────────────────────┘
+                         │
+┌────────────────────────▼────────────────────────────────────┐
+│                    FRONTEND LAYER                            │
+│                                                              │
+│  • HTML/CSS/JavaScript index.html, lms.html, etc.          │
+│  • Fetch API calls to backend                              │
+│  • LocalStorage for session management                      │
+│  • UI for all pages (classes, assignments, results, etc.)   │
+└────────────────────────┬────────────────────────────────────┘
+                         │ (HTTPS)
+                         │
+                ┌────────▼────────┐
+                │  API Gateway    │
+                │ (Load Balancer) │
+                └────────┬────────┘
+                         │
+         ┌───────────────┼───────────────┐
+         │               │               │
+┌────────▼──────┐ ┌─────▼──────┐ ┌─────▼──────┐
+│  Backend 1    │ │ Backend 2  │ │ Backend 3  │
+│  (Node.js)    │ │(Node.js)   │ │(Node.js)   │
+│  PORT: 3001   │ │PORT: 3002  │ │PORT: 3003  │
+└────────┬──────┘ └─────┬──────┘ └─────┬──────┘
+         │              │              │
+         └──────────────┼──────────────┘
+                        │
+                ┌───────▼────────┐
+                │    Database    │
+                │  PostgreSQL    │
+                │  (Main DB)     │
+                └────────────────┘
+                        │
+            ┌───────────┴───────────┐
+            │                       │
+      ┌─────▼─────┐          ┌─────▼─────┐
+      │  Backups  │          │   Cache   │
+      │ (Weekly)  │          │ (Redis)   │
+      └───────────┘          └───────────┘
+                    </div>
+
+                    <h3>Data Flow Example: Student Login</h3>
+                    <div class="step">
+                        <div class="step-number">1</div>
+                        <strong>Student enters credentials</strong> in login form
+                    </div>
+                    <div class="step">
+                        <div class="step-number">2</div>
+                        <strong>Frontend sends POST request</strong> to /api/auth/login
+                    </div>
+                    <div class="step">
+                        <div class="step-number">3</div>
+                        <strong>Backend verifies password</strong> against database
+                    </div>
+                    <div class="step">
+                        <div class="step-number">4</div>
+                        <strong>Server returns JWT token</strong> with user data
+                    </div>
+                    <div class="step">
+                        <div class="step-number">5</div>
+                        <strong>Frontend stores token</strong> in localStorage
+                    </div>
+                    <div class="step">
+                        <div class="step-number">6</div>
+                        <strong>Frontend redirects</strong> to dashboard with token
+                    </div>
+                    <div class="step">
+                        <div class="step-number">7</div>
+                        <strong>All future requests</strong> include token in header
+                    </div>
+
+                    <h3>Key Components</h3>
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Component</th>
+                                <th>Technology</th>
+                                <th>Responsibility</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><strong>Frontend</strong></td>
+                                <td>HTML/CSS/JS</td>
+                                <td>UI, user interactions, API calls</td>
+                            </tr>
+                            <tr>
+                                <td><strong>API Server</strong></td>
+                                <td>Node.js/Express</td>
+                                <td>Route requests, business logic</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Database</strong></td>
+                                <td>PostgreSQL</td>
+                                <td>Persistent data storage</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Authentication</strong></td>
+                                <td>JWT/OAuth</td>
+                                <td>Secure user sessions</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Cache</strong></td>
+                                <td>Redis</td>
+                                <td>Fast data retrieval</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Email Service</strong></td>
+                                <td>SendGrid/Nodemailer</td>
+                                <td>Notifications</td>
+                            </tr>
+                        </tbody>
+                    </table>
+
+                    <div class="btn-group">
+                        <button class="btn btn-secondary" onclick="showSection('overview')">← Back</button>
+                        <button class="btn btn-primary" onclick="showSection('database')">Next: Database →</button>
+                    </div>
+                </div>
+
+                <!-- Database Section -->
+                <div id="database" class="section">
+                    <h2>🗄️ Database Setup</h2>
+                    
+                    <h3>PostgreSQL Setup (Recommended)</h3>
+                    <p>PostgreSQL is a powerful, free, open-source database perfect for school systems.</p>
+
+                    <h4>Step 1: Install PostgreSQL Locally</h4>
+                    <p>Download from: <strong>https://www.postgresql.org/download/</strong></p>
+                    <div class="code-block">
+# After installation, open PostgreSQL command line
+# Create your first database
+CREATE DATABASE albert_school;
+
+# Create user with password
+CREATE USER school_admin WITH PASSWORD 'secure_password_123';
+
+# Grant permissions
+GRANT ALL PRIVILEGES ON DATABASE albert_school TO school_admin;
+                    </div>
+
+                    <h4>Step 2: Database Schema</h4>
+                    <p>Here's the complete database structure for your LMS:</p>
+                    <div class="code-block">
+-- Users table
+CREATE TABLE users (
+    id SERIAL PRIMARY KEY,
+    email VARCHAR(255) UNIQUE NOT NULL,
+    password_hash VARCHAR(255) NOT NULL,
+    first_name VARCHAR(100),
+    last_name VARCHAR(100),
+    role VARCHAR(20) DEFAULT 'student', -- student, teacher, admin, parent
+    status VARCHAR(20) DEFAULT 'active', -- active, inactive, suspended
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
+
+-- Students table
+CREATE TABLE students (
+    id SERIAL PRIMARY KEY,
+    user_id INT UNIQUE REFERENCES users(id) ON DELETE CASCADE,
+    student_id VARCHAR(20) UNIQUE,
+    grade INT,
+    class_name VARCHAR(50),
+    admission_date DATE,
+    parent_email VARCHAR(255),
+    phone VARCHAR(20)
+);
+
+-- Teachers table
+CREATE TABLE teachers (
+    id SERIAL PRIMARY KEY,
+    user_id INT UNIQUE REFERENCES users(id) ON DELETE CASCADE,
+    employee_id VARCHAR(20) UNIQUE,
+    subjects TEXT[], -- Array of subjects taught
+    qualifications TEXT,
+    phone VARCHAR(20),
+    office_location VARCHAR(100)
+);
+
+-- Classes table
+CREATE TABLE classes (
+    id SERIAL PRIMARY KEY,
+    class_name VARCHAR(50) UNIQUE,
+    grade INT,
+    teacher_id INT REFERENCES teachers(id),
+    room_location VARCHAR(100),
+    capacity INT,
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
+
+-- Enrollments table
+CREATE TABLE enrollments (
+    id SERIAL PRIMARY KEY,
+    student_id INT REFERENCES students(id) ON DELETE CASCADE,
+    class_id INT REFERENCES classes(id) ON DELETE CASCADE,
+    enrollment_date DATE DEFAULT CURRENT_DATE,
+    UNIQUE(student_id, class_id)
+);
+
+-- Assignments table
+CREATE TABLE assignments (
+    id SERIAL PRIMARY KEY,
+    title VARCHAR(255) NOT NULL,
+    description TEXT,
+    class_id INT REFERENCES classes(id),
+    teacher_id INT REFERENCES teachers(id),
+    subject VARCHAR(100),
+    due_date TIMESTAMP,
+    status VARCHAR(20) DEFAULT 'active',
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
+
+-- Submissions table
+CREATE TABLE submissions (
+    id SERIAL PRIMARY KEY,
+    assignment_id INT REFERENCES assignments(id) ON DELETE CASCADE,
+    student_id INT REFERENCES students(id) ON DELETE CASCADE,
+    submitted_file VARCHAR(255),
+    submission_date TIMESTAMP,
+    status VARCHAR(20) DEFAULT 'submitted', -- submitted, graded, late
+    grade DECIMAL(5,2),
+    teacher_feedback TEXT,
+    UNIQUE(assignment_id, student_id)
+);
+
+-- Results/Grades table
+CREATE TABLE grades (
+    id SERIAL PRIMARY KEY,
+    student_id INT REFERENCES students(id) ON DELETE CASCADE,
+    subject VARCHAR(100),
+    term INT,
+    year INT,
+    percentage DECIMAL(5,2),
+    grade_letter VARCHAR(2),
+    teacher_id INT REFERENCES teachers(id),
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    UNIQUE(student_id, subject, term, year)
+);
+
+-- Study Resources table
+CREATE TABLE resources (
+    id SERIAL PRIMARY KEY,
+    title VARCHAR(255),
+    description TEXT,
+    resource_type VARCHAR(50), -- notes, video, practice, guide
+    subject VARCHAR(100),
+    teacher_id INT REFERENCES teachers(id),
+    file_url VARCHAR(255),
+    file_size INT,
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
+
+-- Attendance table
+CREATE TABLE attendance (
+    id SERIAL PRIMARY KEY,
+    student_id INT REFERENCES students(id) ON DELETE CASCADE,
+    class_id INT REFERENCES classes(id),
+    attendance_date DATE,
+    status VARCHAR(20) DEFAULT 'present', -- present, absent, late
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
+
+-- Create indexes for faster queries
+CREATE INDEX idx_users_email ON users(email);
+CREATE INDEX idx_students_user_id ON students(user_id);
+CREATE INDEX idx_students_grade ON students(grade);
+CREATE INDEX idx_enrollments_student ON enrollments(student_id);
+CREATE INDEX idx_enrollments_class ON enrollments(class_id);
+CREATE INDEX idx_assignments_class ON assignments(class_id);
+CREATE INDEX idx_submissions_student ON submissions(student_id);
+CREATE INDEX idx_grades_student ON grades(student_id);
+                    </div>
+
+                    <h3>Database with 500+ Users</h3>
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Table</th>
+                                <th>Estimated Rows (500 users)</th>
+                                <th>Estimated Size</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>users</td>
+                                <td>500</td>
+                                <td>~500 KB</td>
+                            </tr>
+                            <tr>
+                                <td>students</td>
+                                <td>400</td>
+                                <td>~400 KB</td>
+                            </tr>
+                            <tr>
+                                <td>assignments</td>
+                                <td>1,000</td>
+                                <td>~1 MB</td>
+                            </tr>
+                            <tr>
+                                <td>submissions</td>
+                                <td>50,000</td>
+                                <td>~50 MB</td>
+                            </tr>
+                            <tr>
+                                <td>grades</td>
+                                <td>20,000</td>
+                                <td>~20 MB</td>
+                            </tr>
+                            <tr>
+                                <td>Total Database Size</td>
+                                <td colspan="2">~100-200 MB (comfortable for any server)</td>
+                            </tr>
+                        </tbody>
+                    </table>
+
+                    <h3>Cloud Database Options</h3>
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Service</th>
+                                <th>Free Tier</th>
+                                <th>Cost</th>
+                                <th>Best For</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><strong>Render.com</strong></td>
+                                <td>PostgreSQL free tier</td>
+                                <td>Free - $20/mo</td>
+                                <td>Small to medium schools</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Railway.app</strong></td>
+                                <td>$5/month credits</td>
+                                <td>Free - $30/mo</td>
+                                <td>Startups, schools</td>
+                            </tr>
+                            <tr>
+                                <td><strong>AWS RDS</strong></td>
+                                <td>1 year free tier</td>
+                                <td>$15-100/mo</td>
+                                <td>Enterprise, scalability</td>
+                            </tr>
+                            <tr>
+                                <td><strong>DigitalOcean</strong></td>
+                                <td>30-day $200 credit</td>
+                                <td>$15-50/mo</td>
+                                <td>Reliable, good support</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Azure Database</strong></td>
+                                <td>12 months free</td>
+                                <td>$10-60/mo</td>
+                                <td>Microsoft ecosystem</td>
+                            </tr>
+                        </tbody>
+                    </table>
+
+                    <div class="success">
+                        <strong>✓ For Albert School:</strong><br>
+                        With 500 students, try <strong>Render.com free PostgreSQL</strong> first.<br>
+                        If you exceed free tier, upgrade for just $10-15/month.
+                    </div>
+
+                    <div class="btn-group">
+                        <button class="btn btn-secondary" onclick="showSection('architecture')">← Back</button>
+                        <button class="btn btn-primary" onclick="showSection('backend')">Next: Backend →</button>
+                    </div>
+                </div>
+
+                <!-- Backend Section -->
+                <div id="backend" class="section">
+                    <h2>⚙️ Backend Server Setup</h2>
+                    
+                    <h3>Option 1: Node.js + Express (Recommended)</h3>
+                    
+                    <h4>Step 1: Install Node.js</h4>
+                    <p>Download from: <strong>https://nodejs.org</strong> (LTS version)</p>
+
+                    <h4>Step 2: Create Backend Project</h4>
+                    <div class="code-block">
+# Create project directory
+mkdir albert-school-backend
+cd albert-school-backend
+
+# Initialize Node project
+npm init -y
+
+# Install dependencies
+npm install express pg dotenv bcryptjs jsonwebtoken cors nodemailer
+                    </div>
+
+                    <h4>Step 3: Create Main Server File</h4>
+                    <p>Create file: <code>server.js</code></p>
+                    <div class="code-block">
+const express = require('express');
+const pg = require('pg');
+const cors = require('cors');
+require('dotenv').config();
+
+const app = express();
+
+// Middleware
+app.use(cors());
+app.use(express.json());
+
+// Database connection
+const pool = new pg.Pool({
+    user: process.env.DB_USER,
+    password: process.env.DB_PASSWORD,
+    host: process.env.DB_HOST,
+    port: process.env.DB_PORT,
+    database: process.env.DB_NAME,
+});
+
+// Health check endpoint
+app.get('/api/health', (req, res) => {
+    res.json({ status: 'Server is running' });
+});
+
+// Import routes
+app.use('/api/auth', require('./routes/auth'));
+app.use('/api/students', require('./routes/students'));
+app.use('/api/assignments', require('./routes/assignments'));
+app.use('/api/grades', require('./routes/grades'));
+app.use('/api/resources', require('./routes/resources'));
+app.use('/api/teachers', require('./routes/teachers'));
+app.use('/api/classes', require('./routes/classes'));
+
+// Error handling
+app.use((err, req, res, next) => {
+    console.error(err.stack);
+    res.status(500).json({ error: 'Internal Server Error' });
+});
+
+// Start server
+const PORT = process.env.PORT || 3000;
+app.listen(PORT, () => {
+    console.log(`Server running on port ${PORT}`);
+});
+                    </div>
+
+                    <h4>Step 4: Create .env File</h4>
+                    <p>Create file: <code>.env</code> (keep this SECRET!)</p>
+                    <div class="code-block">
+# Database
+DB_USER=school_admin
+DB_PASSWORD=your_secure_password
+DB_HOST=localhost
+DB_PORT=5432
+DB_NAME=albert_school
+
+# Server
+PORT=3000
+NODE_ENV=development
+
+# JWT
+JWT_SECRET=your_super_secret_jwt_key_here
+JWT_EXPIRY=7d
+
+# Email Service
+SMTP_HOST=smtp.gmail.com
+SMTP_PORT=587
+SMTP_USER=your-email@gmail.com
+SMTP_PASS=your-app-password
+                    </div>
+
+                    <h4>Step 5: Create Authentication Route</h4>
+                    <p>Create file: <code>routes/auth.js</code></p>
+                    <div class="code-block">
+const express = require('express');
+const bcrypt = require('bcryptjs');
+const jwt = require('jsonwebtoken');
+const pool = require('../config/db');
+
+const router = express.Router();
+
+// Login endpoint
+router.post('/login', async (req, res) => {
+    try {
+        const { email, password } = req.body;
+
+        // Find user
+        const result = await pool.query(
+            'SELECT * FROM users WHERE email = $1',
+            [email]
+        );
+
+        if (result.rows.length === 0) {
+            return res.status(401).json({ error: 'Invalid credentials' });
+        }
+
+        const user = result.rows[0];
+
+        // Verify password
+        const validPassword = await bcrypt.compare(
+            password,
+            user.password_hash
+        );
+
+        if (!validPassword) {
+            return res.status(401).json({ error: 'Invalid credentials' });
+        }
+
+        // Create JWT token
+        const token = jwt.sign(
+            {
+                id: user.id,
+                email: user.email,
+                role: user.role
+            },
+            process.env.JWT_SECRET,
+            { expiresIn: process.env.JWT_EXPIRY }
+        );
+
+        res.json({
+            token,
+            user: {
+                id: user.id,
+                email: user.email,
+                firstName: user.first_name,
+                lastName: user.last_name,
+                role: user.role
+            }
+        });
+    } catch (error) {
+        res.status(500).json({ error: error.message });
+    }
+});
+
+// Register endpoint
+router.post('/register', async (req, res) => {
+    try {
+        const { email, password, firstName, lastName } = req.body;
+
+        // Check if user exists
+        const existingUser = await pool.query(
+            'SELECT id FROM users WHERE email = $1',
+            [email]
+        );
+
+        if (existingUser.rows.length > 0) {
+            return res.status(400).json({ error: 'Email already registered' });
+        }
+
+        // Hash password
+        const hashedPassword = await bcrypt.hash(password, 10);
+
+        // Create user
+        const result = await pool.query(
+            'INSERT INTO users (email, password_hash, first_name, last_name) VALUES ($1, $2, $3, $4) RETURNING id, email, first_name, last_name',
+            [email, hashedPassword, firstName, lastName]
+        );
+
+        res.status(201).json({
+            message: 'User registered successfully',
+            user: result.rows[0]
+        });
+    } catch (error) {
+        res.status(500).json({ error: error.message });
+    }
+});
+
+module.exports = router;
+                    </div>
+
+                    <h3>Project Structure</h3>
+                    <div class="architecture-diagram">
+albert-school-backend/
+├── server.js              # Main server file
+├── .env                   # Environment variables (SECRET!)
+├── .env.example           # Example file (for git)
+├── .gitignore             # Ignore .env file
+├── package.json           # Dependencies
+├── config/
+│   └── db.js              # Database connection
+├── routes/
+│   ├── auth.js            # Login/register
+│   ├── students.js        # Student data
+│   ├── assignments.js     # Assignment operations
+│   ├── grades.js          # Grade operations
+│   ├── resources.js       # Resource operations
+│   ├── teachers.js        # Teacher data
+│   └── classes.js         # Class data
+├── middleware/
+│   └── auth.js            # JWT verification
+└── controllers/
+    └── (business logic)
+                    </div>
+
+                    <div class="tip">
+                        <strong>💡 Tip:</strong> Always add <code>.env</code> to <code>.gitignore</code> to keep passwords secret!
+                    </div>
+
+                    <div class="btn-group">
+                        <button class="btn btn-secondary" onclick="showSection('database')">← Back</button>
+                        <button class="btn btn-primary" onclick="showSection('api')">Next: API Endpoints →</button>
+                    </div>
+                </div>
+
+                <!-- API Section -->
+                <div id="api" class="section">
+                    <h2>📡 REST API Endpoints</h2>
+                    
+                    <p>Complete list of API endpoints your backend needs to implement.</p>
+
+                    <h3>Authentication Endpoints</h3>
+                    
+                    <div class="api-endpoint">
+                        <span class="method post">POST</span>
+                        <strong>/api/auth/login</strong>
+                    </div>
+                    <p><strong>Request Body:</strong></p>
+                    <div class="code-block json">
+{
+    "email": "student@school.com",
+    "password": "password123"
+}
+                    </div>
+                    <p><strong>Response (200):</strong></p>
+                    <div class="code-block json">
+{
+    "token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9...",
+    "user": {
+        "id": 1,
+        "email": "student@school.com",
+        "firstName": "John",
+        "lastName": "Doe",
+        "role": "student"
+    }
+}
+                    </div>
+
+                    <div class="api-endpoint">
+                        <span class="method post">POST</span>
+                        <strong>/api/auth/register</strong>
+                    </div>
+                    <p><strong>Request Body:</strong></p>
+                    <div class="code-block json">
+{
+    "email": "newstudent@school.com",
+    "password": "securepass123",
+    "firstName": "Jane",
+    "lastName": "Smith"
+}
+                    </div>
+
+                    <h3>Student Endpoints</h3>
+
+                    <div class="api-endpoint">
+                        <span class="method get">GET</span>
+                        <strong>/api/students/me</strong>
+                    </div>
+                    <p>Get current logged-in student info. Requires authentication token.</p>
+                    <p><strong>Response:</strong></p>
+                    <div class="code-block json">
+{
+    "id": 1,
+    "userId": 1,
+    "studentId": "ASK-001",
+    "grade": 7,
+    "className": "Grade 7",
+    "admissionDate": "2024-01-15",
+    "parentEmail": "parent@email.com"
+}
+                    </div>
+
+                    <div class="api-endpoint">
+                        <span class="method get">GET</span>
+                        <strong>/api/students/:id</strong>
+                    </div>
+                    <p>Get specific student info (Admin/Teachers only)</p>
+
+                    <div class="api-endpoint">
+                        <span class="method get">GET</span>
+                        <strong>/api/students</strong>
+                    </div>
+                    <p>List all students with pagination (Admin only)</p>
+
+                    <h3>Assignments Endpoints</h3>
+
+                    <div class="api-endpoint">
+                        <span class="method get">GET</span>
+                        <strong>/api/assignments</strong>
+                    </div>
+                    <p>Get all assignments for logged-in student</p>
+                    <p><strong>Response:</strong></p>
+                    <div class="code-block json">
+[
+    {
+        "id": 1,
+        "title": "Mathematics - Chapter 5 Exercises",
+        "description": "Complete exercises from pages 120-135",
+        "subject": "Mathematics",
+        "dueDate": "2026-02-15T23:59:59Z",
+        "status": "active",
+        "teacherId": 5,
+        "classId": 2
+    }
+]
+                    </div>
+
+                    <div class="api-endpoint">
+                        <span class="method post">POST</span>
+                        <strong>/api/assignments/:id/submit</strong>
+                    </div>
+                    <p>Submit assignment</p>
+                    <p><strong>Request Body:</strong></p>
+                    <div class="code-block json">
+{
+    "submittedFile": "assignment.pdf",
+    "submissionDate": "2026-02-14T10:30:00Z"
+}
+                    </div>
+
+                    <div class="api-endpoint">
+                        <span class="method get">GET</span>
+                        <strong>/api/assignments/:id/submissions</strong>
+                    </div>
+                    <p>Get all submissions for assignment (Teacher only)</p>
+
+                    <h3>Grades Endpoints</h3>
+
+                    <div class="api-endpoint">
+                        <span class="method get">GET</span>
+                        <strong>/api/grades/my</strong>
+                    </div>
+                    <p>Get current student's grades</p>
+                    <p><strong>Response:</strong></p>
+                    <div class="code-block json">
+[
+    {
+        "id": 1,
+        "subject": "Mathematics",
+        "term": 1,
+        "year": 2026,
+        "percentage": 88,
+        "gradeLetter": "A",
+        "teacher": "Mr. Kipchogi"
+    }
+]
+                    </div>
+
+                    <div class="api-endpoint">
+                        <span class="method post">POST</span>
+                        <strong>/api/grades</strong>
+                    </div>
+                    <p>Create grade (Teacher/Admin only)</p>
+                    <p><strong>Request Body:</strong></p>
+                    <div class="code-block json">
+{
+    "studentId": 5,
+    "subject": "English",
+    "term": 1,
+    "year": 2026,
+    "percentage": 92,
+    "gradeLetter": "A",
+    "feedback": "Excellent performance"
+}
+                    </div>
+
+                    <h3>Resources Endpoints</h3>
+
+                    <div class="api-endpoint">
+                        <span class="method get">GET</span>
+                        <strong>/api/resources</strong>
+                    </div>
+                    <p>Get all study materials</p>
+                    <p><strong>Query Parameters:</strong></p>
+                    <div class="code-block">
+?subject=Mathematics
+?type=notes
+?type=video
+                    </div>
+
+                    <div class="api-endpoint">
+                        <span class="method post">POST</span>
+                        <strong>/api/resources</strong>
+                    </div>
+                    <p>Upload resource (Teacher only)</p>
+
+                    <h3>Classes Endpoints</h3>
+
+                    <div class="api-endpoint">
+                        <span class="method get">GET</span>
+                        <strong>/api/classes</strong>
+                    </div>
+                    <p>Get all classes</p>
+                    <p><strong>Response:</strong></p>
+                    <div class="code-block json">
+[
+    {
+        "id": 1,
+        "className": "Grade 7",
+        "grade": 7,
+        "teacherId": 3,
+        "teacherName": "Mr. David Mwangi",
+        "roomLocation": "Block C - Room 301",
+        "capacity": 48
+    }
+]
+                    </div>
+
+                    <h3>Teachers Endpoints</h3>
+
+                    <div class="api-endpoint">
+                        <span class="method get">GET</span>
+                        <strong>/api/teachers</strong>
+                    </div>
+                    <p>Get all teachers directory</p>
+                    <p><strong>Response:</strong></p>
+                    <div class="code-block json">
+[
+    {
+        "id": 1,
+        "name": "Mr. Peter Kipchogi",
+        "email": "p.kipchogi@albert.ac.ke",
+        "phone": "+254712345678",
+        "subjects": ["Mathematics"],
+        "officeLocation": "Block A",
+        "officeHours": "Tuesday & Thursday, 3:00 PM - 4:30 PM"
+    }
+]
+                    </div>
+
+                    <h3>Attendance Endpoints</h3>
+
+                    <div class="api-endpoint">
+                        <span class="method get">GET</span>
+                        <strong>/api/attendance/my</strong>
+                    </div>
+                    <p>Get student's attendance record</p>
+
+                    <div class="api-endpoint">
+                        <span class="method post">POST</span>
+                        <strong>/api/attendance</strong>
+                    </div>
+                    <p>Record attendance (Teacher only)</p>
+
+                    <h3>Status Codes</h3>
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Code</th>
+                                <th>Meaning</th>
+                                <th>Example</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><strong>200</strong></td>
+                                <td>Success</td>
+                                <td>Data retrieved successfully</td>
+                            </tr>
+                            <tr>
+                                <td><strong>201</strong></td>
+                                <td>Created</td>
+                                <td>New resource created</td>
+                            </tr>
+                            <tr>
+                                <td><strong>400</strong></td>
+                                <td>Bad Request</td>
+                                <td>Missing required fields</td>
+                            </tr>
+                            <tr>
+                                <td><strong>401</strong></td>
+                                <td>Unauthorized</td>
+                                <td>Token missing or invalid</td>
+                            </tr>
+                            <tr>
+                                <td><strong>403</strong></td>
+                                <td>Forbidden</td>
+                                <td>No permission to access</td>
+                            </tr>
+                            <tr>
+                                <td><strong>404</strong></td>
+                                <td>Not Found</td>
+                                <td>Resource doesn't exist</td>
+                            </tr>
+                            <tr>
+                                <td><strong>500</strong></td>
+                                <td>Server Error</td>
+                                <td>Database error, etc</td>
+                            </tr>
+                        </tbody>
+                    </table>
+
+                    <div class="btn-group">
+                        <button class="btn btn-secondary" onclick="showSection('backend')">← Back</button>
+                        <button class="btn btn-primary" onclick="showSection('frontend-api')">Next: Frontend Integration →</button>
+                    </div>
+                </div>
+
+                <!-- Frontend Integration Section -->
+                <div id="frontend-api" class="section">
+                    <h2>🔌 Frontend-Backend Integration</h2>
+                    
+                    <h3>API Service Module (JavaScript)</h3>
+                    <p>Create file: <code>api-service.js</code> to handle all API calls</p>
+                    <div class="code-block">
+// config
+const API_BASE_URL = process.env.REACT_APP_API_URL || 'http://localhost:3000/api';
+
+// Helper function for API calls
+async function apiCall(endpoint, options = {}) {
+    const token = localStorage.getItem('authToken');
+    
+    const headers = {
+        'Content-Type': 'application/json',
+        ...options.headers
+    };
+
+    if (token) {
+        headers['Authorization'] = `Bearer ${token}`;
+    }
+
+    const response = await fetch(`${API_BASE_URL}${endpoint}`, {
+        ...options,
+        headers
+    });
+
+    if (response.status === 401) {
+        // Token expired, redirect to login
+        localStorage.removeItem('authToken');
+        window.location.href = '/login.html';
+    }
+
+    const data = await response.json();
+
+    if (!response.ok) {
+        throw new Error(data.error || 'API Error');
+    }
+
+    return data;
+}
+
+// Authentication
+const apiService = {
+    // Auth
+    login: (email, password) => 
+        apiCall('/auth/login', {
+            method: 'POST',
+            body: JSON.stringify({ email, password })
+        }),
+
+    register: (email, password, firstName, lastName) =>
+        apiCall('/auth/register', {
+            method: 'POST',
+            body: JSON.stringify({ email, password, firstName, lastName })
+        }),
+
+    // Students
+    getMyInfo: () => apiCall('/students/me'),
+
+    getAssignments: () => apiCall('/assignments'),
+
+    submitAssignment: (assignmentId, file) => {
+        const formData = new FormData();
+        formData.append('file', file);
+        return apiCall(`/assignments/${assignmentId}/submit`, {
+            method: 'POST',
+            headers: {}, // Let browser set correct headers for FormData
+            body: formData
+        });
+    },
+
+    // Grades
+    getMyGrades: () => apiCall('/grades/my'),
+
+    // Resources
+    getResources: (subject = null, type = null) => {
+        let url = '/resources';
+        const params = new URLSearchParams();
+        if (subject) params.append('subject', subject);
+        if (type) params.append('type', type);
+        if (params.toString()) url += '?' + params.toString();
+        return apiCall(url);
+    },
+
+    // Classes
+    getClasses: () => apiCall('/classes'),
+
+    // Teachers
+    getTeachers: () => apiCall('/teachers'),
+
+    // Attendance
+    getMyAttendance: () => apiCall('/attendance/my'),
+};
+
+// Export for use in other files
+window.apiService = apiService;
+                    </div>
+
+                    <h3>Update lms.html to Use API</h3>
+                    <p>Add at the top of each page (before closing body tag):</p>
+                    <div class="code-block">
+&lt;script src="api-service.js"&gt;&lt;/script&gt;
+&lt;script&gt;
+    // Check authentication on page load
+    document.addEventListener('DOMContentLoaded', async () => {
+        const token = localStorage.getItem('authToken');
+        
+        if (!token) {
+            // Redirect to login
+            window.location.href = '/login.html';
+            return;
+        }
+
+        try {
+            // Load student info
+            const user = await apiService.getMyInfo();
+            document.getElementById('student-name').textContent = user.firstName;
+        } catch (error) {
+            console.error('Failed to load user data:', error);
+            localStorage.removeItem('authToken');
+            window.location.href = '/login.html';
+        }
+    });
+&lt;/script&gt;
+                    </div>
+
+                    <h3>Update assignments.html to Fetch Real Data</h3>
+                    <div class="code-block">
+&lt;script&gt;
+    document.addEventListener('DOMContentLoaded', async () => {
+        try {
+            const assignments = await apiService.getAssignments();
+            renderAssignments(assignments);
+        } catch (error) {
+            console.error('Failed to load assignments:', error);
+            alert('Failed to load assignments. Please refresh the page.');
+        }
+    });
+
+    function renderAssignments(assignments) {
+        const container = document.querySelector('.assignments-list');
+        container.innerHTML = '';
+
+        assignments.forEach(assignment => {
+            const card = document.createElement('div');
+            card.className = `assignment-item ${assignment.status}`;
+            card.innerHTML = `
+                &lt;div class="assignment-status"&gt;✏️&lt;/div&gt;
+                &lt;div class="assignment-details"&gt;
+                    &lt;h2 class="assignment-title"&gt;${assignment.title}&lt;/h2&gt;
+                    &lt;p class="assignment-description"&gt;${assignment.description}&lt;/p&gt;
+                    &lt;p&gt;Due: ${new Date(assignment.dueDate).toLocaleDateString()}&lt;/p&gt;
+                    &lt;button onclick="submitAssignment(${assignment.id})"&gt;Submit&lt;/button&gt;
+                &lt;/div&gt;
+            `;
+            container.appendChild(card);
+        });
+    }
+
+    function submitAssignment(assignmentId) {
+        // Show file upload dialog
+        const input = document.createElement('input');
+        input.type = 'file';
+        input.onchange = async (e) => {
+            const file = e.target.files[0];
+            try {
+                await apiService.submitAssignment(assignmentId, file);
+                alert('Assignment submitted successfully!');
+                location.reload();
+            } catch (error) {
+                alert('Failed to submit: ' + error.message);
+            }
+        };
+        input.click();
+    }
+&lt;/script&gt;
+                    </div>
+
+                    <h3>Create Login Page</h3>
+                    <p>Create file: <code>login.html</code></p>
+                    <div class="code-block">
+&lt;!DOCTYPE html&gt;
+&lt;html&gt;
+&lt;head&gt;
+    &lt;title&gt;Login - Albert School LMS&lt;/title&gt;
+    &lt;link rel="stylesheet" href="styles.css"&gt;
+&lt;/head&gt;
+&lt;body&gt;
+    &lt;div class="login-container"&gt;
+        &lt;div class="login-box"&gt;
+            &lt;h2&gt;Albert School LMS&lt;/h2&gt;
+            &lt;form id="loginForm"&gt;
+                &lt;input type="email" id="email" placeholder="Email" required&gt;
+                &lt;input type="password" id="password" placeholder="Password" required&gt;
+                &lt;button type="submit"&gt;Login&lt;/button&gt;
+            &lt;/form&gt;
+            &lt;p id="error" style="color: red;"&gt;&lt;/p&gt;
+        &lt;/div&gt;
+    &lt;/div&gt;
+
+    &lt;script src="api-service.js"&gt;&lt;/script&gt;
+    &lt;script&gt;
+        document.getElementById('loginForm').onsubmit = async (e) => {
+            e.preventDefault();
+            
+            const email = document.getElementById('email').value;
+            const password = document.getElementById('password').value;
+            
+            try {
+                const response = await apiService.login(email, password);
+                
+                // Save token
+                localStorage.setItem('authToken', response.token);
+                
+                // Redirect to dashboard
+                window.location.href = '/lms.html';
+            } catch (error) {
+                document.getElementById('error').textContent = error.message;
+            }
+        };
+    &lt;/script&gt;
+&lt;/body&gt;
+&lt;/html&gt;
+                    </div>
+
+                    <h3>Environment Variables for Frontend</h3>
+                    <p>Create file: <code>.env.local</code> (in frontend root)</p>
+                    <div class="code-block">
+REACT_APP_API_URL=http://localhost:3000/api
+REACT_APP_API_TIMEOUT=10000
+                    </div>
+                    <p>For production:</p>
+                    <div class="code-block">
+REACT_APP_API_URL=https://api.albertschoolkutus.com/api
+                    </div>
+
+                    <div class="btn-group">
+                        <button class="btn btn-secondary" onclick="showSection('api')">← Back</button>
+                        <button class="btn btn-primary" onclick="showSection('authentication')">Next: Authentication →</button>
+                    </div>
+                </div>
+
+                <!-- Authentication Section -->
+                <div id="authentication" class="section">
+                    <h2>🔐 Authentication & Authorization</h2>
+                    
+                    <h3>User Roles & Permissions</h3>
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Role</th>
+                                <th>Can</th>
+                                <th>Cannot</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><strong>Student</strong></td>
+                                <td>View own assignments, grades, results, resources</td>
+                                <td>Grade others, create assignments, delete content</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Teacher</strong></td>
+                                <td>Create/grade assignments, enter grades, upload resources, view class</td>
+                                <td>Change other teacher's grades, delete students</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Parent</strong></td>
+                                <td>View child's grades, assignments, attendance</td>
+                                <td>Edit anything, view other students</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Admin</strong></td>
+                                <td>All operations, manage users, view reports</td>
+                                <td>Delete system core files</td>
+                            </tr>
+                        </tbody>
+                    </table>
+
+                    <h3>JWT Token Structure</h3>
+                    <p>JWT tokens have three parts: header.payload.signature</p>
+                    <div class="code-block">
+// Header
+{
+    "alg": "HS256",
+    "typ": "JWT"
+}
+
+// Payload (USER DATA)
+{
+    "id": 1,
+    "email": "student@school.com",
+    "role": "student",
+    "iat": 1707568800,
+    "exp": 1708173600
+}
+
+// Signature
+HMACSHA256(base64UrlEncode(header) + "." + base64UrlEncode(payload), secret)
+                    </div>
+
+                    <h3>Middleware: Verify JWT Token</h3>
+                    <p>Create file: <code>middleware/auth.js</code></p>
+                    <div class="code-block">
+const jwt = require('jsonwebtoken');
+
+// Middleware to verify JWT
+const verifyToken = (req, res, next) => {
+    const authHeader = req.headers['authorization'];
+    const token = authHeader && authHeader.split(' ')[1]; // Extract token
+
+    if (!token) {
+        return res.status(401).json({ error: 'No token provided' });
+    }
+
+    try {
+        const decoded = jwt.verify(token, process.env.JWT_SECRET);
+        req.userId = decoded.id;
+        req.userRole = decoded.role;
+        next();
+    } catch (error) {
+        res.status(401).json({ error: 'Invalid or expired token' });
+    }
+};
+
+// Middleware to check specific role
+const requireRole = (requiredRole) => {
+    return (req, res, next) => {
+        if (req.userRole !== requiredRole) {
+            return res.status(403).json({ error: 'Insufficient permissions' });
+        }
+        next();
+    };
+};
+
+module.exports = { verifyToken, requireRole };
+                    </div>
+
+                    <h3>Protected Routes Example</h3>
+                    <div class="code-block">
+const { verifyToken, requireRole } = require('../middleware/auth');
+
+// Student can only view own grades
+router.get('/my', verifyToken, async (req, res) => {
+    const grades = await pool.query(
+        'SELECT * FROM grades WHERE student_id = $1',
+        [req.userId]
+    );
+    res.json(grades.rows);
+});
+
+// Teacher can grade students
+router.post('/grade', 
+    verifyToken, 
+    requireRole('teacher'), 
+    async (req, res) => {
+        // Grade logic here
+    }
+);
+
+// Only admins can view all students
+router.get('/all', 
+    verifyToken, 
+    requireRole('admin'), 
+    async (req, res) => {
+        // Return all students
+    }
+);
+                    </div>
+
+                    <h3>Password Security</h3>
+                    <ul class="checklist">
+                        <li>Always hash passwords with bcrypt</li>
+                        <li>Never store plain passwords</li>
+                        <li>Use salt rounds: 10-12</li>
+                        <li>Enforce minimum password length: 8 characters</li>
+                        <li>Require strong passwords (uppercase, numbers, symbols)</li>
+                        <li>Implement password reset via email</li>
+                        <li>Lock accounts after 5 failed login attempts</li>
+                    </ul>
+
+                    <h3>Session Management</h3>
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Feature</th>
+                                <th>Implementation</th>
+                                <th>Duration</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>Token Expiry</td>
+                                <td>JWT exp claim</td>
+                                <td>7 days</td>
+                            </tr>
+                            <tr>
+                                <td>Refresh Token</td>
+                                <td>Separate long-lived token</td>
+                                <td>30 days</td>
+                            </tr>
+                            <tr>
+                                <td>Session Timeout</td>
+                                <td>Auto logout on inactivity</td>
+                                <td>30 minutes</td>
+                            </tr>
+                            <tr>
+                                <td>Logout</td>
+                                <td>Delete token from client</td>
+                                <td>Immediate</td>
+                            </tr>
+                        </tbody>
+                    </table>
+
+                    <h3>Two-Factor Authentication (2FA)</h3>
+                    <p>For enhanced security (optional but recommended):</p>
+                    <ul class="checklist">
+                        <li>User logs in with email/password</li>
+                        <li>Server sends 6-digit code to phone/email</li>
+                        <li>User enters code to verify</li>
+                        <li>Token issued only after 2FA verification</li>
+                    </ul>
+
+                    <div class="btn-group">
+                        <button class="btn btn-secondary" onclick="showSection('frontend-api')">← Back</button>
+                        <button class="btn btn-primary" onclick="showSection('deployment')">Next: Deployment →</button>
+                    </div>
+                </div>
+
+                <!-- Deployment Section -->
+                <div id="deployment" class="section">
+                    <h2>🚀 Deployment to Production</h2>
+                    
+                    <h3>Deployment Checklist</h3>
+                    <ul class="checklist">
+                        <li>Environment variables configured for production</li>
+                        <li>SSL/HTTPS certificate installed</li>
+                        <li>Database backups configured</li>
+                        <li>Logging and monitoring set up</li>
+                        <li>All API endpoints tested and working</li>
+                        <li>Frontend built and optimized</li>
+                        <li>Security headers configured</li>
+                        <li>CDN configured for static files</li>
+                        <li>Error tracking service set up</li>
+                        <li>Performance monitoring active</li>
+                    </ul>
+
+                    <h3>Option 1: Deploy on Render (Recommended)</h3>
+                    <div class="step">
+                        <div class="step-number">1</div>
+                        <strong>Push code to GitHub</strong>
+                    </div>
+                    <div class="step">
+                        <div class="step-number">2</div>
+                        <strong>Go to https://render.com</strong> and sign up
+                    </div>
+                    <div class="step">
+                        <div class="step-number">3</div>
+                        <strong>Create New → Web Service</strong>
+                    </div>
+                    <div class="step">
+                        <div class="step-number">4</div>
+                        <strong>Connect your GitHub repository</strong>
+                    </div>
+                    <div class="step">
+                        <div class="step-number">5</div>
+                        <strong>Configure environment variables</strong> in Render dashboard
+                    </div>
+                    <div class="step">
+                        <div class="step-number">6</div>
+                        <strong>Set build command:</strong> <code>npm install</code>
+                    </div>
+                    <div class="step">
+                        <div class="step-number">7</div>
+                        <strong>Set start command:</strong> <code>node server.js</code>
+                    </div>
+                    <div class="step">
+                        <div class="step-number">8</div>
+                        <strong>Deploy!</strong> Render auto-deploys on git push
+                    </div>
+
+                    <h3>Production Environment Variables</h3>
+                    <div class="code-block">
+# Database (use managed database service)
+DB_USER=your_production_user
+DB_PASSWORD=super_secure_password_here
+DB_HOST=postgres.render.com (or your DB provider)
+DB_PORT=5432
+DB_NAME=albert_school_prod
+
+# Server
+PORT=3000
+NODE_ENV=production
+
+# JWT (use strong secrets!)
+JWT_SECRET=use_a_very_long_secure_random_string_here
+
+# Email Service
+SMTP_HOST=smtp.sendgrid.net
+SMTP_PORT=587
+SMTP_USER=apikey
+SMTP_PASS=your_sendgrid_api_key
+
+# Frontend URLs
+FRONTEND_URL=https://albertschoolkutus.co.ke
+CORS_ORIGIN=https://albertschoolkutus.co.ke
+
+# Monitoring
+SENTRY_DSN=your_sentry_dsn_for_error_tracking
+
+# Logging
+LOG_LEVEL=info
+                    </div>
+
+                    <h3>Database Backup Strategy</h3>
+                    <p><strong>Daily automated backups:</strong></p>
+                    <ul class="checklist">
+                        <li>Daily full database backup (automated)</li>
+                        <li>Weekly backup copy to S3/cloud storage</li>
+                        <li>Monthly backup archive kept for 1 year</li>
+                        <li>Test restore procedures monthly</li>
+                    </ul>
+
+                    <h3>Post-Deployment Monitoring</h3>
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Metric</th>
+                                <th>Tool</th>
+                                <th>Alert Threshold</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>Server Uptime</td>
+                                <td>Uptime Robot</td>
+                                <td>&lt; 99.9% = Alert</td>
+                            </tr>
+                            <tr>
+                                <td>Response Time</td>
+                                <td>New Relic</td>
+                                <td>&gt; 2 seconds = Alert</td>
+                            </tr>
+                            <tr>
+                                <td>Errors</td>
+                                <td>Sentry</td>
+                                <td>&gt; 5 errors/min = Alert</td>
+                            </tr>
+                            <tr>
+                                <td>Database Size</td>
+                                <td>Manual check</td>
+                                <td>Monthly review</td>
+                            </tr>
+                        </tbody>
+                    </table>
+
+                    <div class="btn-group">
+                        <button class="btn btn-secondary" onclick="showSection('authentication')">← Back</button>
+                        <button class="btn btn-primary" onclick="showSection('security')">Next: Security →</button>
+                    </div>
+                </div>
+
+                <!-- Security Section -->
+                <div id="security" class="section">
+                    <h2>🔒 Security Best Practices</h2>
+                    
+                    <h3>Security Checklist</h3>
+                    <ul class="checklist">
+                        <li>Use HTTPS everywhere (SSL certificate)</li>
+                        <li>Implement CORS properly</li>
+                        <li>Validate all user inputs</li>
+                        <li>Use prepared statements (prevent SQL injection)</li>
+                        <li>Hash passwords with bcrypt</li>
+                        <li>Implement rate limiting</li>
+                        <li>Keep dependencies updated</li>
+                        <li>Use environment variables for secrets</li>
+                        <li>Regular security audits</li>
+                        <li>Log security events</li>
+                    </ul>
+
+                    <h3>CORS Configuration</h3>
+                    <p>Prevent unauthorized cross-origin requests:</p>
+                    <div class="code-block">
+const cors = require('cors');
+
+const corsOptions = {
+    origin: process.env.FRONTEND_URL,
+    credentials: true,
+    optionsSuccessStatus: 200,
+    methods: ['GET', 'POST', 'PUT', 'DELETE'],
+    allowedHeaders: ['Content-Type', 'Authorization']
+};
+
+app.use(cors(corsOptions));
+                    </div>
+
+                    <h3>Input Validation</h3>
+                    <div class="code-block">
+const validateEmail = (email) => {
+    const regex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    return regex.test(email);
+};
+
+const validatePassword = (password) => {
+    // Minimum 8 chars, 1 uppercase, 1 number
+    const regex = /^(?=.*[A-Z])(?=.*\d).{8,}$/;
+    return regex.test(password);
+};
+
+// Use in your routes
+if (!validateEmail(req.body.email)) {
+    return res.status(400).json({ error: 'Invalid email' });
+}
+                    </div>
+
+                    <h3>Rate Limiting</h3>
+                    <p>Prevent brute force attacks:</p>
+                    <div class="code-block">
+npm install express-rate-limit
+
+const rateLimit = require('express-rate-limit');
+
+const loginLimiter = rateLimit({
+    windowMs: 15 * 60 * 1000, // 15 minutes
+    max: 5, // 5 requests per windowMs
+    message: 'Too many login attempts, please try again later',
+    standardHeaders: true,
+    legacyHeaders: false,
+});
+
+app.post('/api/auth/login', loginLimiter, (req, res) => {
+    // login logic
+});
+                    </div>
+
+                    <h3>Prepared Statements (Prevent SQL Injection)</h3>
+                    <div class="code-block">
+// VULNERABLE - DON'T USE
+const email = req.body.email;
+const query = `SELECT * FROM users WHERE email = '${email}'`;
+
+// SAFE - Use parameterized queries
+const query = 'SELECT * FROM users WHERE email = $1';
+const result = await pool.query(query, [email]);
+                    </div>
+
+                    <h3>Data Encryption</h3>
+                    <ul class="checklist">
+                        <li>Passwords hashed with bcrypt</li>
+                        <li>Sensitive data encrypted at rest</li>
+                        <li>All data transmitted over HTTPS</li>
+                        <li>Never log passwords or tokens</li>
+                    </ul>
+
+                    <h3>Security Headers</h3>
+                    <div class="code-block">
+app.use((req, res, next) => {
+    // Prevent MIME sniffing
+    res.setHeader('X-Content-Type-Options', 'nosniff');
+    
+    // Prevent clickjacking
+    res.setHeader('X-Frame-Options', 'DENY');
+    
+    // XSS Protection
+    res.setHeader('X-XSS-Protection', '1; mode=block');
+    
+    // Content Security Policy
+    res.setHeader('Content-Security-Policy', "default-src 'self'");
+    
+    next();
+});
+                    </div>
+
+                    <h3>Regular Security Updates</h3>
+                    <div class="code-block">
+# Check for vulnerable dependencies
+npm audit
+
+# Update vulnerable packages
+npm audit fix
+
+# Keep Node.js updated
+npm install -g n
+n latest
+                    </div>
+
+                    <h3>Incident Response Plan</h3>
+                    <p>If security is compromised:</p>
+                    <ol>
+                        <li><strong>Identify</strong> - Determine what happened</li>
+                        <li><strong>Contain</strong> - Stop the attack immediately</li>
+                        <li><strong>Eradicate</strong> - Remove the vulnerability</li>
+                        <li><strong>Recover</strong> - Restore from backups if needed</li>
+                        <li><strong>Document</strong> - Log what happened and lessons learned</li>
+                        <li><strong>Notify</strong> - Inform affected users if necessary</li>
+                    </ol>
+
+                    <div class="btn-group">
+                        <button class="btn btn-secondary" onclick="showSection('deployment')">← Back</button>
+                        <button class="btn btn-primary" onclick="showSection('scaling')">Next: Scaling →</button>
+                    </div>
+                </div>
+
+                <!-- Scaling Section -->
+                <div id="scaling" class="section">
+                    <h2>📈 Scaling for 500+ Users</h2>
+                    
+                    <h3>Performance Bottlenecks</h3>
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Bottleneck</th>
+                                <th>Symptoms</th>
+                                <th>Solution</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>Slow Database</td>
+                                <td>Queries take &gt;1 second</td>
+                                <td>Add indexes, caching</td>
+                            </tr>
+                            <tr>
+                                <td>Single Server</td>
+                                <td>CPU/Memory at 90%+</td>
+                                <td>Load balancing</td>
+                            </tr>
+                            <tr>
+                                <td>Network</td>
+                                <td>Large response payloads</td>
+                                <td>Compression, pagination</td>
+                            </tr>
+                            <tr>
+                                <td>Storage</td>
+                                <td>Database growing rapidly</td>
+                                <td>Archive old data, CDN</td>
+                            </tr>
+                        </tbody>
+                    </table>
+
+                    <h3>Optimization Techniques</h3>
+                    
+                    <h4>1. Database Indexing</h4>
+                    <p>Indexes make queries faster:</p>
+                    <div class="code-block">
+-- Indexes already created in schema
+-- Check they exist:
+SELECT * FROM pg_indexes WHERE tablename = 'students';
+
+-- Add more if needed:
+CREATE INDEX idx_students_class ON students(class_name);
+CREATE INDEX idx_assignments_due ON assignments(due_date);
+CREATE INDEX idx_grades_term ON grades(term, year);
+                    </div>
+
+                    <h4>2. Caching with Redis</h4>
+                    <div class="code-block">
+npm install redis
+
+const redis = require('redis');
+const client = redis.createClient();
+
+// Cache teacher directory (changes rarely)
+app.get('/api/teachers', async (req, res) => {
+    const cached = await client.get('teachers');
+    if (cached) {
+        return res.json(JSON.parse(cached));
+    }
+
+    const teachers = await pool.query('SELECT * FROM teachers');
+    
+    // Cache for 1 hour
+    await client.setex('teachers', 3600, JSON.stringify(teachers.rows));
+    
+    res.json(teachers.rows);
+});
+                    </div>
+
+                    <h4>3. Pagination</h4>
+                    <p>Don't return all data at once:</p>
+                    <div class="code-block">
+// API Request
+GET /api/students?page=1&limit=20
+
+// Response
+{
+    "data": [...],
+    "pagination": {
+        "page": 1,
+        "limit": 20,
+        "total": 500,
+        "pages": 25
+    }
+}
+
+// Implementation
+app.get('/api/students', async (req, res) => {
+    const page = req.query.page || 1;
+    const limit = req.query.limit || 20;
+    const offset = (page - 1) * limit;
+
+    const result = await pool.query(
+        'SELECT * FROM students LIMIT $1 OFFSET $2',
+        [limit, offset]
+    );
+
+    const total = await pool.query('SELECT COUNT(*) FROM students');
+
+    res.json({
+        data: result.rows,
+        pagination: {
+            page: parseInt(page),
+            limit: parseInt(limit),
+            total: total.rows[0].count,
+            pages: Math.ceil(total.rows[0].count / limit)
+        }
+    });
+});
+                    </div>
+
+                    <h4>4. Load Balancing</h4>
+                    <div class="architecture-diagram">
+┌────────────────────────┐
+│    User Requests       │
+│      (500 users)       │
+└───────────┬────────────┘
+            │
+    ┌───────▼────────┐
+    │ Load Balancer  │
+    │   (Nginx)      │
+    └───┬────────┬───┘
+        │        │
+   ┌────▼──┐ ┌──▼────┐
+   │ API 1 │ │ API 2 │
+   │ :3001 │ │ :3002 │
+   └───────┘ └───────┘
+        │        │
+        └────┬───┘
+             │
+        ┌────▼──────┐
+        │ Database  │
+        │PostgreSQL │
+        └───────────┘
+                    </div>
+
+                    <h4>5. Compression</h4>
+                    <div class="code-block">
+npm install compression
+
+const compression = require('compression');
+
+// Enable gzip compression
+app.use(compression());
+
+// This reduces response size by 70-80%!
+                    </div>
+
+                    <h3>Monitoring for Scale</h3>
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Tool</th>
+                                <th>What It Monitors</th>
+                                <th>Cost</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>New Relic</td>
+                                <td>Application performance, transactions</td>
+                                <td>Free - $100+/month</td>
+                            </tr>
+                            <tr>
+                                <td>Sentry</td>
+                                <td>Errors and exceptions</td>
+                                <td>Free - $50+/month</td>
+                            </tr>
+                            <tr>
+                                <td>Datadog</td>
+                                <td>Infrastructure, logs, APM</td>
+                                <td>$15+ per host</td>
+                            </tr>
+                            <tr>
+                                <td>CloudFlare</td>
+                                <td>CDN, DDoS protection</td>
+                                <td>Free - $200+/month</td>
+                            </tr>
+                        </tbody>
+                    </table>
+
+                    <h3>Scaling Timeline</h3>
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Users</th>
+                                <th>Infrastructure</th>
+                                <th>Database</th>
+                                <th>Cost</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>1-100</td>
+                                <td>1 server</td>
+                                <td>Single PostgreSQL</td>
+                                <td>$0-20/mo</td>
+                            </tr>
+                            <tr>
+                                <td>100-500</td>
+                                <td>1-2 servers, load balancer</td>
+                                <td>PostgreSQL + cache</td>
+                                <td>$30-80/mo</td>
+                            </tr>
+                            <tr>
+                                <td>500-2000</td>
+                                <td>3-5 servers, CDN</td>
+                                <td>Replicated PostgreSQL</td>
+                                <td>$100-300/mo</td>
+                            </tr>
+                            <tr>
+                                <td>2000+</td>
+                                <td>Kubernetes cluster</td>
+                                <td>Database sharding</td>
+                                <td>$500+/mo</td>
+                            </tr>
+                        </tbody>
+                    </table>
+
+                    <div class="success">
+                        <strong>✓ For Albert School with 500 students:</strong><br>
+                        Current setup (1 server, PostgreSQL, Redis cache) can handle 500-1000 concurrent users comfortably.<br>
+                        Cost: ~$50-80/month for Render + Database
+                    </div>
+
+                    <div class="btn-group">
+                        <button class="btn btn-secondary" onclick="showSection('security')">← Back</button>
+                        <button class="btn btn-primary" onclick="showSection('overview')">Start Over</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function showSection(sectionId) {
+            event.preventDefault();
+            
+            // Hide all sections
+            document.querySelectorAll('.section').forEach(section => {
+                section.classList.remove('active');
+            });
+            
+            // Show selected
+            document.getElementById(sectionId).classList.add('active');
+            
+            // Update nav
+            document.querySelectorAll('.sidebar a').forEach(link => {
+                link.classList.remove('active');
+            });
+            event.target.classList.add('active');
+            
+            // Scroll to top
+            window.scrollTo(0, 0);
+        }
+    </script>
+</body>
+</html>

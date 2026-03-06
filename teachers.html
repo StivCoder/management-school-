@@ -1,0 +1,524 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Teacher Directory - Contact and learn about your teachers at Albert School Kutus">
+    <meta name="robots" content="noindex, follow">
+    <title>Teacher Directory - Albert School Kutus Student Portal</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        .teachers-hero {
+            background: linear-gradient(135deg, #8b5cf6 0%, #7c3aed 100%);
+            color: white;
+            padding: 40px 0;
+        }
+
+        .teachers-container {
+            padding: 40px 0;
+            background: #f9fafb;
+            min-height: 600px;
+        }
+
+        .teachers-search {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 30px;
+            flex-wrap: wrap;
+        }
+
+        .search-input {
+            flex: 1;
+            min-width: 200px;
+            padding: 12px 16px;
+            border: 2px solid #e5e7eb;
+            border-radius: 8px;
+            font-size: 0.95rem;
+            transition: all 0.3s ease;
+        }
+
+        .search-input:focus {
+            outline: none;
+            border-color: #8b5cf6;
+            box-shadow: 0 0 0 3px rgba(139, 92, 246, 0.1);
+        }
+
+        .teachers-filter {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .filter-btn {
+            padding: 10px 16px;
+            border: 2px solid #e5e7eb;
+            background: white;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            font-size: 0.9rem;
+        }
+
+        .filter-btn:hover, .filter-btn.active {
+            border-color: #8b5cf6;
+            background: #8b5cf6;
+            color: white;
+        }
+
+        .teachers-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 25px;
+        }
+
+        .teacher-card {
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transition: all 0.3s ease;
+            border-top: 4px solid #8b5cf6;
+        }
+
+        .teacher-card:hover {
+            transform: translateY(-8px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .teacher-avatar {
+            width: 100%;
+            height: 200px;
+            background: linear-gradient(135deg, #8b5cf6 0%, #7c3aed 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 4rem;
+            color: white;
+        }
+
+        .teacher-info {
+            padding: 25px;
+        }
+
+        .teacher-name {
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: #1f2937;
+            margin-bottom: 5px;
+        }
+
+        .teacher-subject {
+            color: #8b5cf6;
+            font-weight: 600;
+            font-size: 0.9rem;
+            margin-bottom: 15px;
+        }
+
+        .teacher-details {
+            display: grid;
+            gap: 12px;
+            margin-bottom: 15px;
+            padding-bottom: 15px;
+            border-bottom: 1px solid #f0f0f0;
+        }
+
+        .detail-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 0.85rem;
+            color: #6b7280;
+        }
+
+        .detail-item strong {
+            color: #1f2937;
+        }
+
+        .teacher-bio {
+            font-size: 0.9rem;
+            color: #6b7280;
+            line-height: 1.5;
+            margin-bottom: 15px;
+        }
+
+        .teacher-actions {
+            display: flex;
+            gap: 10px;
+        }
+
+        .teacher-actions .btn {
+            flex: 1;
+            padding: 10px 12px;
+            font-size: 0.8rem;
+            cursor: pointer;
+            text-align: center;
+        }
+
+        .specialization {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+            margin: 12px 0;
+        }
+
+        .spec-badge {
+            display: inline-block;
+            padding: 4px 10px;
+            background: #f3e8ff;
+            color: #6d28d9;
+            border-radius: 12px;
+            font-size: 0.75rem;
+            font-weight: 600;
+        }
+
+        .office-hours {
+            background: #f9fafb;
+            padding: 12px;
+            border-radius: 8px;
+            font-size: 0.85rem;
+            margin-bottom: 12px;
+        }
+
+        .office-hours strong {
+            display: block;
+            color: #8b5cf6;
+            margin-bottom: 4px;
+        }
+
+        @media (max-width: 768px) {
+            .teachers-search {
+                flex-direction: column;
+            }
+
+            .search-input {
+                min-width: auto;
+            }
+
+            .teachers-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="container">
+            <div class="nav-wrapper">
+                <div class="logo">
+                    <span class="logo-text">Albert School Kutus</span>
+                </div>
+                <button class="hamburger" id="hamburger">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+                <ul class="nav-menu" id="navMenu">
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="lms.html">Student Portal</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="teachers-hero">
+        <div class="container">
+            <h1>Teacher Directory</h1>
+            <p>Meet our dedicated educators and schedule consultations</p>
+            <a href="lms.html" class="btn btn-secondary" style="margin-top: 15px;">← Back to Portal</a>
+        </div>
+    </section>
+
+    <!-- Teachers Content -->
+    <section class="teachers-container">
+        <div class="container">
+            <!-- Search & Filter -->
+            <div class="teachers-search">
+                <input type="text" class="search-input" placeholder="Search by teacher name or subject..." id="searchInput">
+                <div class="teachers-filter">
+                    <button class="filter-btn active" onclick="filterTeachers('all')">All Teachers</button>
+                    <button class="filter-btn" onclick="filterTeachers('math')">Mathematics</button>
+                    <button class="filter-btn" onclick="filterTeachers('english')">English</button>
+                    <button class="filter-btn" onclick="filterTeachers('science')">Science</button>
+                    <button class="filter-btn" onclick="filterTeachers('social')">Social Studies</button>
+                </div>
+            </div>
+
+            <!-- Teachers Grid -->
+            <div class="teachers-grid">
+                <!-- Teacher 1 -->
+                <div class="teacher-card">
+                    <div class="teacher-avatar">👨‍🏫</div>
+                    <div class="teacher-info">
+                        <h3 class="teacher-name">Mr. Peter Kipchogi</h3>
+                        <p class="teacher-subject">📐 Mathematics</p>
+                        <div class="specialization">
+                            <span class="spec-badge">Algebra</span>
+                            <span class="spec-badge">Geometry</span>
+                            <span class="spec-badge">Trigonometry</span>
+                        </div>
+                        <div class="office-hours">
+                            <strong>Office Hours:</strong>
+                            Tuesday & Thursday, 3:00 PM - 4:30 PM
+                        </div>
+                        <div class="teacher-details">
+                            <div class="detail-item">
+                                <i class="fas fa-graduation-cap"></i>
+                                <strong>Experience:</strong> 12 years
+                            </div>
+                            <div class="detail-item">
+                                <i class="fas fa-phone"></i>
+                                <strong>Phone:</strong> +254 712 345 678
+                            </div>
+                            <div class="detail-item">
+                                <i class="fas fa-envelope"></i>
+                                <strong>Email:</strong> p.kipchogi@albert.ac.ke
+                            </div>
+                        </div>
+                        <p class="teacher-bio">Dedicated mathematics educator with expertise in problem-solving strategies. Passionate about making math enjoyable and accessible to all students.</p>
+                        <div class="teacher-actions">
+                            <button class="btn btn-primary" style="cursor: pointer;" onclick="alert('Booking feature would open here')">Book Session</button>
+                            <button class="btn btn-secondary" style="cursor: pointer;" onclick="alert('Email: p.kipchogi@albert.ac.ke')">Email</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Teacher 2 -->
+                <div class="teacher-card">
+                    <div class="teacher-avatar">👩‍🏫</div>
+                    <div class="teacher-info">
+                        <h3 class="teacher-name">Ms. Jane Wanjiru</h3>
+                        <p class="teacher-subject">📚 English</p>
+                        <div class="specialization">
+                            <span class="spec-badge">Literature</span>
+                            <span class="spec-badge">Grammar</span>
+                            <span class="spec-badge">Writing</span>
+                        </div>
+                        <div class="office-hours">
+                            <strong>Office Hours:</strong>
+                            Monday & Wednesday, 3:30 PM - 5:00 PM
+                        </div>
+                        <div class="teacher-details">
+                            <div class="detail-item">
+                                <i class="fas fa-graduation-cap"></i>
+                                <strong>Experience:</strong> 10 years
+                            </div>
+                            <div class="detail-item">
+                                <i class="fas fa-phone"></i>
+                                <strong>Phone:</strong> +254 723 456 789
+                            </div>
+                            <div class="detail-item">
+                                <i class="fas fa-envelope"></i>
+                                <strong>Email:</strong> j.wanjiru@albert.ac.ke
+                            </div>
+                        </div>
+                        <p class="teacher-bio">Enthusiastic English teacher focused on developing critical thinking and communication skills through engaging literature and creative writing activities.</p>
+                        <div class="teacher-actions">
+                            <button class="btn btn-primary" style="cursor: pointer;" onclick="alert('Booking feature would open here')">Book Session</button>
+                            <button class="btn btn-secondary" style="cursor: pointer;" onclick="alert('Email: j.wanjiru@albert.ac.ke')">Email</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Teacher 3 -->
+                <div class="teacher-card">
+                    <div class="teacher-avatar">👨‍🔬</div>
+                    <div class="teacher-info">
+                        <h3 class="teacher-name">Dr. David Mwangi</h3>
+                        <p class="teacher-subject">🔬 Science & Biology</p>
+                        <div class="specialization">
+                            <span class="spec-badge">Biology</span>
+                            <span class="spec-badge">Chemistry</span>
+                            <span class="spec-badge">Lab Work</span>
+                        </div>
+                        <div class="office-hours">
+                            <strong>Office Hours:</strong>
+                            Tuesday & Friday, 2:00 PM - 3:30 PM
+                        </div>
+                        <div class="teacher-details">
+                            <div class="detail-item">
+                                <i class="fas fa-graduation-cap"></i>
+                                <strong>Experience:</strong> 15 years
+                            </div>
+                            <div class="detail-item">
+                                <i class="fas fa-phone"></i>
+                                <strong>Phone:</strong> +254 734 567 890
+                            </div>
+                            <div class="detail-item">
+                                <i class="fas fa-envelope"></i>
+                                <strong>Email:</strong> d.mwangi@albert.ac.ke
+                            </div>
+                        </div>
+                        <p class="teacher-bio">Accomplished science educator with research background. Emphasizes hands-on learning and laboratory skills development through practical experiments.</p>
+                        <div class="teacher-actions">
+                            <button class="btn btn-primary" style="cursor: pointer;" onclick="alert('Booking feature would open here')">Book Session</button>
+                            <button class="btn btn-secondary" style="cursor: pointer;" onclick="alert('Email: d.mwangi@albert.ac.ke')">Email</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Teacher 4 -->
+                <div class="teacher-card">
+                    <div class="teacher-avatar">👩‍🏫</div>
+                    <div class="teacher-info">
+                        <h3 class="teacher-name">Ms. Grace Kipchoge</h3>
+                        <p class="teacher-subject">🌍 Social Studies</p>
+                        <div class="specialization">
+                            <span class="spec-badge">Geography</span>
+                            <span class="spec-badge">History</span>
+                            <span class="spec-badge">Civics</span>
+                        </div>
+                        <div class="office-hours">
+                            <strong>Office Hours:</strong>
+                            Wednesday & Thursday, 4:00 PM - 5:30 PM
+                        </div>
+                        <div class="teacher-details">
+                            <div class="detail-item">
+                                <i class="fas fa-graduation-cap"></i>
+                                <strong>Experience:</strong> 9 years
+                            </div>
+                            <div class="detail-item">
+                                <i class="fas fa-phone"></i>
+                                <strong>Phone:</strong> +254 745 678 901
+                            </div>
+                            <div class="detail-item">
+                                <i class="fas fa-envelope"></i>
+                                <strong>Email:</strong> g.kipchoge@albert.ac.ke
+                            </div>
+                        </div>
+                        <p class="teacher-bio">Passionate social studies teacher making history and geography come alive through interactive lessons, projects, and field trips when possible.</p>
+                        <div class="teacher-actions">
+                            <button class="btn btn-primary" style="cursor: pointer;" onclick="alert('Booking feature would open here')">Book Session</button>
+                            <button class="btn btn-secondary" style="cursor: pointer;" onclick="alert('Email: g.kipchoge@albert.ac.ke')">Email</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Teacher 5 -->
+                <div class="teacher-card">
+                    <div class="teacher-avatar">👨‍🏫</div>
+                    <div class="teacher-info">
+                        <h3 class="teacher-name">Mr. James Karanja</h3>
+                        <p class="teacher-subject">🎨 Creative Arts & Design</p>
+                        <div class="specialization">
+                            <span class="spec-badge">Painting</span>
+                            <span class="spec-badge">Design</span>
+                            <span class="spec-badge">Sculpture</span>
+                        </div>
+                        <div class="office-hours">
+                            <strong>Office Hours:</strong>
+                            Monday & Friday, 3:00 PM - 4:30 PM
+                        </div>
+                        <div class="teacher-details">
+                            <div class="detail-item">
+                                <i class="fas fa-graduation-cap"></i>
+                                <strong>Experience:</strong> 8 years
+                            </div>
+                            <div class="detail-item">
+                                <i class="fas fa-phone"></i>
+                                <strong>Phone:</strong> +254 756 789 012
+                            </div>
+                            <div class="detail-item">
+                                <i class="fas fa-envelope"></i>
+                                <strong>Email:</strong> j.karanja@albert.ac.ke
+                            </div>
+                        </div>
+                        <p class="teacher-bio">Creative and innovative arts educator encouraging self-expression and exploring various artistic mediums. Builds confidence through artistic pursuits.</p>
+                        <div class="teacher-actions">
+                            <button class="btn btn-primary" style="cursor: pointer;" onclick="alert('Booking feature would open here')">Book Session</button>
+                            <button class="btn btn-secondary" style="cursor: pointer;" onclick="alert('Email: j.karanja@albert.ac.ke')">Email</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Teacher 6 -->
+                <div class="teacher-card">
+                    <div class="teacher-avatar">👨‍💼</div>
+                    <div class="teacher-info">
+                        <h3 class="teacher-name">Coach Moses Kipchoge</h3>
+                        <p class="teacher-subject">⚽ Physical Education & Sports</p>
+                        <div class="specialization">
+                            <span class="spec-badge">Athletics</span>
+                            <span class="spec-badge">Team Sports</span>
+                            <span class="spec-badge">Fitness</span>
+                        </div>
+                        <div class="office-hours">
+                            <strong>Office Hours:</strong>
+                            Daily, 4:00 PM - 5:00 PM (at sports ground)
+                        </div>
+                        <div class="teacher-details">
+                            <div class="detail-item">
+                                <i class="fas fa-graduation-cap"></i>
+                                <strong>Experience:</strong> 14 years
+                            </div>
+                            <div class="detail-item">
+                                <i class="fas fa-phone"></i>
+                                <strong>Phone:</strong> +254 767 890 123
+                            </div>
+                            <div class="detail-item">
+                                <i class="fas fa-envelope"></i>
+                                <strong>Email:</strong> m.kipchoge@albert.ac.ke
+                            </div>
+                        </div>
+                        <p class="teacher-bio">Experienced sports coach fostering teamwork, discipline, and physical excellence. Develops champion athletes while promoting health and wellness.</p>
+                        <div class="teacher-actions">
+                            <button class="btn btn-primary" style="cursor: pointer;" onclick="alert('Booking feature would open here')">Book Session</button>
+                            <button class="btn btn-secondary" style="cursor: pointer;" onclick="alert('Email: m.kipchoge@albert.ac.ke')">Email</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>Albert School Kutus</h3>
+                    <p>Nurturing Talents, Building Character</p>
+                </div>
+                <div class="footer-section">
+                    <h3>Quick Links</h3>
+                    <ul>
+                        <li><a href="lms.html">Student Portal</a></li>
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="contact.html">Contact</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h3>Support</h3>
+                    <p>Phone: +254 768 539 745</p>
+                    <p>Email: info@albertschool.ac.ke</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 Albert School Kutus LMS. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <a href="https://wa.me/254768539745?text=I%20want%20to%20contact%20a%20teacher" 
+       class="whatsapp-button" target="_blank" rel="noopener noreferrer">
+        <i class="fab fa-whatsapp"></i>
+    </a>
+
+    <script src="script.js"></script>
+    <script>
+        function filterTeachers(subject) {
+            document.querySelectorAll('.filter-btn').forEach(btn => btn.classList.remove('active'));
+            event.target.classList.add('active');
+            console.log('Filtering teachers by:', subject);
+        }
+
+        document.getElementById('searchInput').addEventListener('input', function(e) {
+            console.log('Searching for:', e.target.value);
+        });
+    </script>
+</body>
+</html>

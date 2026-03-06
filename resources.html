@@ -1,0 +1,460 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Study Materials - Download notes, videos, and resources at Albert School Kutus">
+    <meta name="robots" content="noindex, follow">
+    <title>Study Materials - Albert School Kutus Student Portal</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        .resources-hero {
+            background: linear-gradient(135deg, #ef4444 0%, #dc2626 100%);
+            color: white;
+            padding: 40px 0;
+        }
+
+        .resources-container {
+            padding: 40px 0;
+            background: #f9fafb;
+            min-height: 600px;
+        }
+
+        .resources-tabs {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 30px;
+            flex-wrap: wrap;
+        }
+
+        .tab-btn {
+            padding: 12px 24px;
+            border: 2px solid #e5e7eb;
+            background: white;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            font-size: 0.95rem;
+        }
+
+        .tab-btn:hover, .tab-btn.active {
+            border-color: #ef4444;
+            background: #ef4444;
+            color: white;
+        }
+
+        .resources-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 25px;
+        }
+
+        .resource-card {
+            background: white;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transition: all 0.3s ease;
+            border-top: 4px solid;
+        }
+
+        .resource-card:hover {
+            transform: translateY(-8px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .resource-card.notes { border-top-color: #3b82f6; }
+        .resource-card.videos { border-top-color: #ef4444; }
+        .resource-card.practice { border-top-color: #f59e0b; }
+        .resource-card.guides { border-top-color: #10b981; }
+
+        .resource-icon-bar {
+            padding: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 3rem;
+            min-height: 100px;
+        }
+
+        .resource-card.notes .resource-icon-bar {
+            background: #dbeafe;
+        }
+
+        .resource-card.videos .resource-icon-bar {
+            background: #fee2e2;
+        }
+
+        .resource-card.practice .resource-icon-bar {
+            background: #fef3c7;
+        }
+
+        .resource-card.guides .resource-icon-bar {
+            background: #dcfce7;
+        }
+
+        .resource-content {
+            padding: 20px;
+        }
+
+        .resource-subject {
+            font-size: 0.8rem;
+            color: #6b7280;
+            font-weight: 600;
+            text-transform: uppercase;
+            margin-bottom: 8px;
+        }
+
+        .resource-title {
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: #1f2937;
+            margin-bottom: 10px;
+            line-height: 1.4;
+        }
+
+        .resource-meta {
+            display: flex;
+            gap: 12px;
+            font-size: 0.8rem;
+            color: #6b7280;
+            margin-bottom: 15px;
+            flex-wrap: wrap;
+        }
+
+        .resource-meta-item {
+            display: flex;
+            align-items: center;
+            gap: 4px;
+        }
+
+        .resource-description {
+            font-size: 0.9rem;
+            color: #6b7280;
+            margin-bottom: 15px;
+            line-height: 1.5;
+        }
+
+        .resource-actions {
+            display: flex;
+            gap: 10px;
+        }
+
+        .resource-actions .btn {
+            flex: 1;
+            padding: 10px 15px;
+            font-size: 0.85rem;
+            cursor: pointer;
+            text-align: center;
+        }
+
+        .featured-section {
+            background: white;
+            border-radius: 12px;
+            padding: 30px;
+            margin-bottom: 40px;
+            box-shadow: var(--shadow);
+            border-left: 5px solid #ef4444;
+        }
+
+        .featured-section h3 {
+            color: #ef4444;
+            margin-bottom: 15px;
+            font-size: 1.3rem;
+        }
+
+        @media (max-width: 768px) {
+            .resources-tabs {
+                gap: 10px;
+            }
+
+            .tab-btn {
+                padding: 10px 16px;
+                font-size: 0.85rem;
+            }
+
+            .resources-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .resource-title {
+                font-size: 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="container">
+            <div class="nav-wrapper">
+                <div class="logo">
+                    <span class="logo-text">Albert School Kutus</span>
+                </div>
+                <button class="hamburger" id="hamburger">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+                <ul class="nav-menu" id="navMenu">
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="lms.html">Student Portal</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="resources-hero">
+        <div class="container">
+            <h1>Study Materials</h1>
+            <p>Download notes, videos, guides, and practice materials</p>
+            <a href="lms.html" class="btn btn-secondary" style="margin-top: 15px;">← Back to Portal</a>
+        </div>
+    </section>
+
+    <!-- Resources Content -->
+    <section class="resources-container">
+        <div class="container">
+            <!-- Featured Resources -->
+            <div class="featured-section">
+                <h3>⭐ Featured This Week</h3>
+                <p>Make sure to check out these essential resources to keep up with your learning!</p>
+            </div>
+
+            <!-- Filter Tabs -->
+            <div class="resources-tabs">
+                <button class="tab-btn active" onclick="filterResources('all')">All Resources</button>
+                <button class="tab-btn" onclick="filterResources('notes')">📝 Notes</button>
+                <button class="tab-btn" onclick="filterResources('videos')">🎥 Videos</button>
+                <button class="tab-btn" onclick="filterResources('practice')">✏️ Practice</button>
+                <button class="tab-btn" onclick="filterResources('guides')">📖 Guides</button>
+            </div>
+
+            <!-- Resources Grid -->
+            <div class="resources-grid">
+                <!-- Notes - Mathematics -->
+                <div class="resource-card notes">
+                    <div class="resource-icon-bar">📝</div>
+                    <div class="resource-content">
+                        <div class="resource-subject">Mathematics</div>
+                        <h3 class="resource-title">Chapter 5 - Fractions & Decimals Notes</h3>
+                        <div class="resource-meta">
+                            <div class="resource-meta-item">
+                                <i class="fas fa-file-pdf"></i> PDF
+                            </div>
+                            <div class="resource-meta-item">
+                                <i class="fas fa-download"></i> 2.3 MB
+                            </div>
+                        </div>
+                        <p class="resource-description">Comprehensive notes covering fractions, decimals, conversions, and operations with detailed examples.</p>
+                        <div class="resource-actions">
+                            <button class="btn btn-primary" style="cursor: pointer;" onclick="alert('Note: Preview feature would open the document')">View</button>
+                            <button class="btn btn-secondary" style="cursor: pointer;" onclick="alert('Note: Download feature would start the file download')">Download</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Video - Science -->
+                <div class="resource-card videos">
+                    <div class="resource-icon-bar">🎥</div>
+                    <div class="resource-content">
+                        <div class="resource-subject">Science</div>
+                        <h3 class="resource-title">Cell Structure & Functions - Video Lesson</h3>
+                        <div class="resource-meta">
+                            <div class="resource-meta-item">
+                                <i class="fas fa-video"></i> MP4
+                            </div>
+                            <div class="resource-meta-item">
+                                <i class="fas fa-clock"></i> 18 mins
+                            </div>
+                        </div>
+                        <p class="resource-description">Visual walkthrough of plant and animal cell structures, organelles, and their functions.</p>
+                        <div class="resource-actions">
+                            <button class="btn btn-primary" style="cursor: pointer;" onclick="alert('Video player would open here')">Watch</button>
+                            <button class="btn btn-secondary" style="cursor: pointer;" onclick="alert('Download would start')">Download</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Practice - English -->
+                <div class="resource-card practice">
+                    <div class="resource-icon-bar">✏️</div>
+                    <div class="resource-content">
+                        <div class="resource-subject">English</div>
+                        <h3 class="resource-title">Grammar Exercises - Parts of Speech</h3>
+                        <div class="resource-meta">
+                            <div class="resource-meta-item">
+                                <i class="fas fa-file-pdf"></i> PDF
+                            </div>
+                            <div class="resource-meta-item">
+                                <i class="fas fa-download"></i> 1.8 MB
+                            </div>
+                        </div>
+                        <p class="resource-description">50 practice problems with answers on nouns, verbs, adjectives, and more. Includes solutions.</p>
+                        <div class="resource-actions">
+                            <button class="btn btn-primary" style="cursor: pointer;" onclick="alert('View feature would open the PDF')">View</button>
+                            <button class="btn btn-secondary" style="cursor: pointer;" onclick="alert('Download would start')">Download</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Guides - Social Studies -->
+                <div class="resource-card guides">
+                    <div class="resource-icon-bar">📖</div>
+                    <div class="resource-content">
+                        <div class="resource-subject">Social Studies</div>
+                        <h3 class="resource-title">Study Guide - African Countries & Cultures</h3>
+                        <div class="resource-meta">
+                            <div class="resource-meta-item">
+                                <i class="fas fa-file-pdf"></i> PDF
+                            </div>
+                            <div class="resource-meta-item">
+                                <i class="fas fa-download"></i> 4.2 MB
+                            </div>
+                        </div>
+                        <p class="resource-description">Complete guide with maps, facts, cultures, economies, and key information about 15 African countries.</p>
+                        <div class="resource-actions">
+                            <button class="btn btn-primary" style="cursor: pointer;" onclick="alert('Preview would open')">View</button>
+                            <button class="btn btn-secondary" style="cursor: pointer;" onclick="alert('Download would start')">Download</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Notes - Science -->
+                <div class="resource-card notes">
+                    <div class="resource-icon-bar">📝</div>
+                    <div class="resource-content">
+                        <div class="resource-subject">Science</div>
+                        <h3 class="resource-title">Photosynthesis & Respiration Notes</h3>
+                        <div class="resource-meta">
+                            <div class="resource-meta-item">
+                                <i class="fas fa-file-pdf"></i> PDF
+                            </div>
+                            <div class="resource-meta-item">
+                                <i class="fas fa-download"></i> 2.9 MB
+                            </div>
+                        </div>
+                        <p class="resource-description">Detailed notes on plant processes with diagrams, equations, and comparison tables.</p>
+                        <div class="resource-actions">
+                            <button class="btn btn-primary" style="cursor: pointer;" onclick="alert('Preview would open')">View</button>
+                            <button class="btn btn-secondary" style="cursor: pointer;" onclick="alert('Download would start')">Download</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Video - Mathematics -->
+                <div class="resource-card videos">
+                    <div class="resource-icon-bar">🎥</div>
+                    <div class="resource-content">
+                        <div class="resource-subject">Mathematics</div>
+                        <h3 class="resource-title">Solving Quadratic Equations - Tutorial</h3>
+                        <div class="resource-meta">
+                            <div class="resource-meta-item">
+                                <i class="fas fa-video"></i> MP4
+                            </div>
+                            <div class="resource-meta-item">
+                                <i class="fas fa-clock"></i> 22 mins
+                            </div>
+                        </div>
+                        <p class="resource-description">Step-by-step video showing three methods for solving quadratic equations with examples.</p>
+                        <div class="resource-actions">
+                            <button class="btn btn-primary" style="cursor: pointer;" onclick="alert('Video player would open')">Watch</button>
+                            <button class="btn btn-secondary" style="cursor: pointer;" onclick="alert('Download would start')">Download</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Practice - Science -->
+                <div class="resource-card practice">
+                    <div class="resource-icon-bar">✏️</div>
+                    <div class="resource-content">
+                        <div class="resource-subject">Science</div>
+                        <h3 class="resource-title">Biology Multiple Choice Questions</h3>
+                        <div class="resource-meta">
+                            <div class="resource-meta-item">
+                                <i class="fas fa-file-pdf"></i> PDF
+                            </div>
+                            <div class="resource-meta-item">
+                                <i class="fas fa-download"></i> 1.5 MB
+                            </div>
+                        </div>
+                        <p class="resource-description">100 MCQ covering cells, genetics, ecosystems, and human body systems with answers explained.</p>
+                        <div class="resource-actions">
+                            <button class="btn btn-primary" style="cursor: pointer;" onclick="alert('View feature would open')">View</button>
+                            <button class="btn btn-secondary" style="cursor: pointer;" onclick="alert('Download would start')">Download</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Guides - Exam Preparation -->
+                <div class="resource-card guides">
+                    <div class="resource-icon-bar">📖</div>
+                    <div class="resource-content">
+                        <div class="resource-subject">All Subjects</div>
+                        <h3 class="resource-title">Term 1 Exam Preparation Checklist</h3>
+                        <div class="resource-meta">
+                            <div class="resource-meta-item">
+                                <i class="fas fa-file-pdf"></i> PDF
+                            </div>
+                            <div class="resource-meta-item">
+                                <i class="fas fa-download"></i> 0.8 MB
+                            </div>
+                        </div>
+                        <p class="resource-description">Comprehensive exam prep checklist covering all subjects, time management tips, and revision strategies.</p>
+                        <div class="resource-actions">
+                            <button class="btn btn-primary" style="cursor: pointer;" onclick="alert('Preview would open')">View</button>
+                            <button class="btn btn-secondary" style="cursor: pointer;" onclick="alert('Download would start')">Download</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>Albert School Kutus</h3>
+                    <p>Nurturing Talents, Building Character</p>
+                </div>
+                <div class="footer-section">
+                    <h3>Quick Links</h3>
+                    <ul>
+                        <li><a href="lms.html">Student Portal</a></li>
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="contact.html">Contact</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h3>Support</h3>
+                    <p>Phone: +254 768 539 745</p>
+                    <p>Email: info@albertschool.ac.ke</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 Albert School Kutus LMS. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <a href="https://wa.me/254768539745?text=I%20need%20additional%20study%20materials" 
+       class="whatsapp-button" target="_blank" rel="noopener noreferrer">
+        <i class="fab fa-whatsapp"></i>
+    </a>
+
+    <script src="script.js"></script>
+    <script>
+        function filterResources(type) {
+            document.querySelectorAll('.tab-btn').forEach(btn => btn.classList.remove('active'));
+            event.target.classList.add('active');
+            console.log('Filtering resources by:', type);
+        }
+    </script>
+</body>
+</html>

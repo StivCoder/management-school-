@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Assignments - View and submit your homework at Albert School Kutus">
+    <meta name="robots" content="noindex, follow">
+    <title>Assignments - Albert School Kutus Student Portal</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        .assignments-hero {
+            background: linear-gradient(135deg, #f59e0b 0%, #f97316 100%);
+            color: white;
+            padding: 40px 0;
+        }
+
+        .assignments-container {
+            padding: 40px 0;
+            background: #f9fafb;
+            min-height: 600px;
+        }
+
+        .assignment-filters {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 30px;
+            flex-wrap: wrap;
+        }
+
+        .filter-btn {
+            padding: 8px 16px;
+            border: 2px solid #e5e7eb;
+            background: white;
+            border-radius: 20px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            font-size: 0.9rem;
+        }
+
+        .filter-btn:hover, .filter-btn.active {
+            border-color: #f59e0b;
+            background: #f59e0b;
+            color: white;
+        }
+
+        .assignments-list {
+            display: grid;
+            gap: 20px;
+        }
+
+        .assignment-item {
+            background: white;
+            border-radius: 12px;
+            padding: 20px;
+            box-shadow: var(--shadow);
+            transition: all 0.3s ease;
+            border-left: 5px solid;
+            display: flex;
+            gap: 20px;
+        }
+
+        .assignment-item:hover {
+            box-shadow: var(--shadow-lg);
+        }
+
+        .assignment-item.pending { border-left-color: #f59e0b; }
+        .assignment-item.submitted { border-left-color: #10b981; }
+        .assignment-item.overdue { border-left-color: #ef4444; }
+
+        .assignment-status {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 60px;
+            height: 60px;
+            border-radius: 10px;
+            font-size: 1.5rem;
+            flex-shrink: 0;
+        }
+
+        .assignment-item.pending .assignment-status {
+            background: #fef3c7;
+            color: #d97706;
+        }
+
+        .assignment-item.submitted .assignment-status {
+            background: #d1fae5;
+            color: #059669;
+        }
+
+        .assignment-item.overdue .assignment-status {
+            background: #fee2e2;
+            color: #dc2626;
+        }
+
+        .assignment-details {
+            flex: 1;
+        }
+
+        .assignment-title-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: start;
+            margin-bottom: 10px;
+            gap: 20px;
+        }
+
+        .assignment-title {
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: #1f2937;
+            margin: 0;
+        }
+
+        .assignment-badge {
+            display: inline-block;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            white-space: nowrap;
+        }
+
+        .assignment-badge.pending {
+            background: #fef3c7;
+            color: #d97706;
+        }
+
+        .assignment-badge.submitted {
+            background: #d1fae5;
+            color: #059669;
+        }
+
+        .assignment-badge.overdue {
+            background: #fee2e2;
+            color: #dc2626;
+        }
+
+        .assignment-meta {
+            display: flex;
+            gap: 30px;
+            font-size: 0.9rem;
+            color: #6b7280;
+            margin-bottom: 10px;
+            flex-wrap: wrap;
+        }
+
+        .assignment-meta-item {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .assignment-description {
+            color: #6b7280;
+            font-size: 0.95rem;
+            line-height: 1.5;
+            margin-bottom: 12px;
+        }
+
+        .assignment-actions {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .assignment-actions .btn {
+            padding: 8px 16px;
+            font-size: 0.85rem;
+            cursor: pointer;
+        }
+
+        @media (max-width: 768px) {
+            .assignment-item {
+                flex-direction: column;
+            }
+
+            .assignment-title-row {
+                flex-direction: column;
+            }
+
+            .assignment-meta {
+                gap: 15px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="container">
+            <div class="nav-wrapper">
+                <div class="logo">
+                    <span class="logo-text">Albert School Kutus</span>
+                </div>
+                <button class="hamburger" id="hamburger">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+                <ul class="nav-menu" id="navMenu">
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="lms.html">Student Portal</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="assignments-hero">
+        <div class="container">
+            <h1>Assignments</h1>
+            <p>View, track, and submit your assignments</p>
+            <a href="lms.html" class="btn btn-secondary" style="margin-top: 15px;">← Back to Portal</a>
+        </div>
+    </section>
+
+    <!-- Assignments Content -->
+    <section class="assignments-container">
+        <div class="container">
+            <div class="assignment-filters">
+                <button class="filter-btn active" onclick="filterAssignments('all')">All Assignments</button>
+                <button class="filter-btn" onclick="filterAssignments('pending')">📋 Pending</button>
+                <button class="filter-btn" onclick="filterAssignments('submitted')">✅ Submitted</button>
+                <button class="filter-btn" onclick="filterAssignments('overdue')">⏰ Overdue</button>
+            </div>
+
+            <div class="assignments-list">
+                <!-- Assignment 1 -->
+                <div class="assignment-item pending">
+                    <div class="assignment-status">✏️</div>
+                    <div class="assignment-details">
+                        <div class="assignment-title-row">
+                            <h2 class="assignment-title">Mathematics - Chapter 5 Exercises</h2>
+                            <span class="assignment-badge pending">Pending</span>
+                        </div>
+                        <div class="assignment-meta">
+                            <div class="assignment-meta-item">
+                                <i class="fas fa-book"></i> Mathematics
+                            </div>
+                            <div class="assignment-meta-item">
+                                <i class="fas fa-user"></i> Mr. Kipchogi
+                            </div>
+                            <div class="assignment-meta-item">
+                                <i class="fas fa-calendar"></i> Due: Feb 15, 2026
+                            </div>
+                        </div>
+                        <p class="assignment-description">Complete exercises from pages 120-135 focusing on fractions and decimals. Show all working steps.</p>
+                        <div class="assignment-actions">
+                            <button class="btn btn-primary" style="cursor: pointer;">View Details</button>
+                            <button class="btn btn-secondary" style="cursor: pointer;">Download</button>
+                            <button class="btn btn-primary" style="cursor: pointer;">Submit Work</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Assignment 2 -->
+                <div class="assignment-item submitted">
+                    <div class="assignment-status">✅</div>
+                    <div class="assignment-details">
+                        <div class="assignment-title-row">
+                            <h2 class="assignment-title">English - Creative Writing Essay</h2>
+                            <span class="assignment-badge submitted">Submitted</span>
+                        </div>
+                        <div class="assignment-meta">
+                            <div class="assignment-meta-item">
+                                <i class="fas fa-book"></i> English
+                            </div>
+                            <div class="assignment-meta-item">
+                                <i class="fas fa-user"></i> Ms. Wanjiru
+                            </div>
+                            <div class="assignment-meta-item">
+                                <i class="fas fa-calendar"></i> Due: Feb 12, 2026
+                            </div>
+                        </div>
+                        <p class="assignment-description">Write a 500-word creative essay on "My Dream for the Future". Submitted on Feb 11, 2026.</p>
+                        <div class="assignment-actions">
+                            <button class="btn btn-primary" style="cursor: pointer;">View Feedback</button>
+                            <button class="btn btn-secondary" style="cursor: pointer;">Download Submission</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Assignment 3 -->
+                <div class="assignment-item overdue">
+                    <div class="assignment-status">⏰</div>
+                    <div class="assignment-details">
+                        <div class="assignment-title-row">
+                            <h2 class="assignment-title">Science - Research Project Proposal</h2>
+                            <span class="assignment-badge overdue">Overdue</span>
+                        </div>
+                        <div class="assignment-meta">
+                            <div class="assignment-meta-item">
+                                <i class="fas fa-book"></i> Science
+                            </div>
+                            <div class="assignment-meta-item">
+                                <i class="fas fa-user"></i> Dr. Mwangi
+                            </div>
+                            <div class="assignment-meta-item">
+                                <i class="fas fa-calendar"></i> Was Due: Feb 8, 2026
+                            </div>
+                        </div>
+                        <p class="assignment-description">Propose a science research project. Please submit as soon as possible - your teacher may accept late submissions.</p>
+                        <div class="assignment-actions">
+                            <button class="btn btn-primary" style="cursor: pointer;">View Details</button>
+                            <button class="btn btn-primary" style="cursor: pointer;">Submit Now (Late)</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Assignment 4 -->
+                <div class="assignment-item pending">
+                    <div class="assignment-status">✏️</div>
+                    <div class="assignment-details">
+                        <div class="assignment-title-row">
+                            <h2 class="assignment-title">Social Studies - Country Profile Research</h2>
+                            <span class="assignment-badge pending">Pending</span>
+                        </div>
+                        <div class="assignment-meta">
+                            <div class="assignment-meta-item">
+                                <i class="fas fa-book"></i> Social Studies
+                            </div>
+                            <div class="assignment-meta-item">
+                                <i class="fas fa-user"></i> Ms. Kipchoge
+                            </div>
+                            <div class="assignment-meta-item">
+                                <i class="fas fa-calendar"></i> Due: Feb 20, 2026
+                            </div>
+                        </div>
+                        <p class="assignment-description">Research and present information about an assigned African country including geography, culture, economy, and government.</p>
+                        <div class="assignment-actions">
+                            <button class="btn btn-primary" style="cursor: pointer;">View Details</button>
+                            <button class="btn btn-secondary" style="cursor: pointer;">Download Template</button>
+                            <button class="btn btn-primary" style="cursor: pointer;">Submit Work</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Assignment 5 -->
+                <div class="assignment-item submitted">
+                    <div class="assignment-status">✅</div>
+                    <div class="assignment-details">
+                        <div class="assignment-title-row">
+                            <h2 class="assignment-title">Mathematics - Problem Solving Worksheet</h2>
+                            <span class="assignment-badge submitted">Submitted</span>
+                        </div>
+                        <div class="assignment-meta">
+                            <div class="assignment-meta-item">
+                                <i class="fas fa-book"></i> Mathematics
+                            </div>
+                            <div class="assignment-meta-item">
+                                <i class="fas fa-user"></i> Mr. Kipchogi
+                            </div>
+                            <div class="assignment-meta-item">
+                                <i class="fas fa-calendar"></i> Due: Feb 10, 2026
+                            </div>
+                        </div>
+                        <p class="assignment-description">Solve 20 multi-step word problems. Submitted on Feb 9, 2026. Score: 18/20.</p>
+                        <div class="assignment-actions">
+                            <button class="btn btn-primary" style="cursor: pointer;">View Feedback</button>
+                            <button class="btn btn-secondary" style="cursor: pointer;">Download Submission</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>Albert School Kutus</h3>
+                    <p>Nurturing Talents, Building Character</p>
+                </div>
+                <div class="footer-section">
+                    <h3>Quick Links</h3>
+                    <ul>
+                        <li><a href="lms.html">Student Portal</a></li>
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="contact.html">Contact</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h3>Support</h3>
+                    <p>Phone: +254 768 539 745</p>
+                    <p>Email: info@albertschool.ac.ke</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 Albert School Kutus LMS. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <a href="https://wa.me/254768539745?text=I%20need%20help%20with%20my%20assignments" 
+       class="whatsapp-button" target="_blank" rel="noopener noreferrer">
+        <i class="fab fa-whatsapp"></i>
+    </a>
+
+    <script src="script.js"></script>
+    <script>
+        function filterAssignments(status) {
+            console.log('Filtering assignments:', status);
+            document.querySelectorAll('.filter-btn').forEach(btn => btn.classList.remove('active'));
+            event.target.classList.add('active');
+        }
+    </script>
+</body>
+</html>
